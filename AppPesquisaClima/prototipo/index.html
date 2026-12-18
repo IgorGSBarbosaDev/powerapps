@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#257226">
+  <title>Planos de ação | Pesquisa de Clima 2026</title>
+  <link rel="stylesheet" href="estilo.css">
+  <script defer src="dados.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="topo">
+    <div class="limite marca">
+      <strong>Usiminas</strong>
+      <span>Pesquisa de Clima 2026</span>
+    </div>
+  </header>
+  <main class="limite">
+    <section class="cabecalho" aria-labelledby="titulo">
+      <div>
+        <p class="rotulo">Planos de ação · BC e WC</p>
+        <h1 id="titulo">Meus planos de ação</h1>
+        <p id="identidade"></p>
+      </div>
+      <div class="simulacao">
+        <label for="perfil">Perfil de demonstração</label>
+        <select id="perfil"></select>
+      </div>
+    </section>
+    <section class="painel" aria-label="Consulta e atualização dos planos">
+      <div class="controles">
+        <label>Buscar ação<input id="busca" type="search" placeholder="Digite o nome da ação"></label>
+        <label>Status registrado<select id="filtro"></select></label>
+        <button id="atualizar" type="button">Atualizar consulta</button>
+      </div>
+      <div class="barra-lista">
+        <h2 id="resumo">Carregando ações…</h2>
+        <span id="resultado-filtro"></span>
+      </div>
+      <div id="feedback" class="feedback" role="status" aria-live="polite" hidden></div>
+      <div id="acoes"></div>
+      <div class="salvamento">
+        <span id="pendencias" aria-live="polite">Nenhuma alteração pendente</span>
+        <button id="salvar" class="primario" type="button" disabled>Salvar alterações</button>
+      </div>
+    </section>
+  </main>
+  <dialog id="descarte" aria-labelledby="titulo-descarte">
+    <form method="dialog">
+      <h2 id="titulo-descarte">Descartar alterações?</h2>
+      <p>As mudanças pendentes serão perdidas ao continuar.</p>
+      <div class="botoes">
+        <button value="cancelar" autofocus>Voltar</button>
+        <button class="primario" value="descartar">Descartar e continuar</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

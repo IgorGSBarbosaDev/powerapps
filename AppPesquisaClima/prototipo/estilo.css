@@ -1,0 +1,67 @@
+:root {
+  color-scheme: light;
+  --verde-claro: #84bd00;
+  --verde: #257226;
+  --cinza: #63666a;
+  --texto: #202b23;
+  --fundo: #f4f6f3;
+  --linha: #dce3da;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  color: var(--texto);
+  background: var(--fundo);
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; }
+.limite { max-width: 1180px; width: calc(100% - 48px); margin-inline: auto; }
+.topo { background: var(--verde); color: white; border-bottom: 4px solid var(--verde-claro); }
+.marca { display: flex; align-items: center; gap: 18px; min-height: 56px; }
+.marca strong { font-size: 1.25rem; }
+.marca span { border-left: 1px solid #ffffff80; padding-left: 18px; }
+main { padding-block: 32px; }
+.cabecalho { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 24px; }
+h1, h2, h3, p, dl { margin: 0; }
+h1 { font-size: clamp(1.8rem, 4vw, 2.65rem); letter-spacing: -.035em; line-height: 1.08; margin-block: 8px 12px; }
+.rotulo { font-weight: 650; color: var(--verde); }
+#identidade, #resultado-filtro, #pendencias, dt { color: var(--cinza); }
+.simulacao { min-width: 220px; }
+.painel { border: 1px solid var(--linha); border-radius: 14px; background: white; }
+.controles, .barra-lista, .salvamento { padding: 16px 20px; display: flex; align-items: end; gap: 14px; }
+.controles { display: grid; grid-template-columns: minmax(0, 1fr) minmax(145px, 215px) auto; }
+.barra-lista { align-items: center; justify-content: space-between; border-block: 1px solid var(--linha); background: #f7faf6; }
+.barra-lista h2 { font-size: 1.08rem; }
+label { display: block; font-size: .9rem; font-weight: 650; }
+input, select, button { font: inherit; min-height: 44px; border: 1px solid #a6b0a4; border-radius: 8px; padding: 8px 10px; background: white; color: var(--texto); }
+input, select { margin-top: 5px; width: 100%; }
+button { font-weight: 650; cursor: pointer; }
+button:disabled { cursor: default; color: #535951; background: #ebeeea; border-color: var(--linha); }
+button:not(:disabled):hover { box-shadow: inset 0 0 0 1px currentColor; }
+button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible { outline: 3px solid #184c1a; outline-offset: 2px; }
+button.primario:not(:disabled) { color: white; background: var(--verde); border-color: var(--verde); }
+.acao { padding: 18px 20px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(170px, 220px); gap: 18px; border-bottom: 1px solid var(--linha); }
+.acao[data-pendente="true"] { box-shadow: inset 4px 0 var(--verde-claro); }
+.acao h3 { margin-bottom: 6px; font-size: 1.06rem; overflow-wrap: anywhere; }
+.meta { color: var(--cinza); font-size: .92rem; line-height: 1.45; }
+details { margin-top: 8px; }
+summary { cursor: pointer; width: fit-content; color: var(--verde); font-weight: 600; padding-block: 5px; }
+details p { margin-top: 5px; max-width: 70ch; line-height: 1.5; }
+.status-original { font-size: .85rem; color: var(--cinza); margin-top: 6px; }
+.feedback, .vazio { padding: 14px 20px; line-height: 1.45; }
+.feedback { background: #edf7ec; color: #164820; }
+.feedback[data-erro="true"] { background: #fff1ed; color: #8b271a; }
+.salvamento { position: sticky; bottom: 0; justify-content: space-between; align-items: center; background: white; border-radius: 0 0 14px 14px; box-shadow: 0 -5px 16px #2434240b; }
+dialog { max-width: min(460px, calc(100% - 32px)); border: 1px solid var(--linha); border-radius: 12px; padding: 24px; color: var(--texto); }
+dialog::backdrop { background: #11261580; }
+dialog p { margin-block: 12px 24px; }
+.botoes { display: flex; flex-wrap: wrap; justify-content: end; gap: 8px; }
+@media (max-width: 640px) {
+  .limite { width: calc(100% - 24px); }
+  .marca { gap: 10px; }
+  .marca span { padding-left: 10px; }
+  main { padding-block: 22px; }
+  .cabecalho { display: grid; align-items: start; gap: 16px; }
+  .controles, .acao { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .controles, .barra-lista, .salvamento, .acao { padding-inline: 12px; }
+  .salvamento { flex-wrap: wrap; }
+  .salvamento button { flex: 1; }
+}

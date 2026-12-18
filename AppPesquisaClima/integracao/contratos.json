@@ -1,0 +1,65 @@
+{
+  "versao": "1.0",
+  "transporte": {
+    "consulta": {
+      "entrada": [],
+      "saida": "respostaJson"
+    },
+    "escrita": {
+      "entrada": [
+        "alteracoesJson"
+      ],
+      "saida": "respostaJson"
+    }
+  },
+  "status": [
+    "Não iniciada",
+    "Em andamento",
+    "Realizada",
+    "Atrasada",
+    "Cancelada"
+  ],
+  "alteracoesJson": [
+    {
+      "idAcao": "PA-000001",
+      "statusAnterior": "Em andamento",
+      "novoStatus": "Realizada"
+    }
+  ],
+  "consultarSucesso": {
+    "ok": true,
+    "acoes": [
+      {
+        "idAcao": "PA-000001",
+        "nomeAcao": "Melhorar a comunicação de turno",
+        "detalheAcao": "Padronizar a passagem de turno",
+        "macroArea": "Operações",
+        "categoria": "Comunicação",
+        "publico": "BC",
+        "dataInicio": "2026-08-17",
+        "dataFim": "2026-12-18",
+        "status": "Em andamento"
+      }
+    ]
+  },
+  "salvarSucesso": {
+    "ok": true,
+    "atualizadas": 1,
+    "semAlteracao": 0
+  },
+  "falha": {
+    "ok": false,
+    "codigo": "SEM_PERMISSAO"
+  },
+  "codigos": [
+    "IDENTIDADE_NAO_RESOLVIDA",
+    "SEM_PERMISSAO",
+    "ENTRADA_INVALIDA",
+    "STATUS_INVALIDO",
+    "CONFLITO_STATUS",
+    "ESQUEMA_INVALIDO",
+    "LIMITE_DE_LINHAS",
+    "FONTE_INDISPONIVEL",
+    "GRAVACAO_NAO_CONFIRMADA"
+  ]
+}

@@ -1,0 +1,191 @@
+# Contexto do projeto
+
+Estamos desenvolvendo uma aplicação corporativa para atualização dos Planos de Ação da Pesquisa de Clima BC e WC 2026 da Usiminas.
+
+Atualmente, o RH administra uma base central em Excel armazenada no SharePoint, que alimenta um relatório do Power BI. O processo de atualização pelos gestores é manual, envolvendo a separação e distribuição de arquivos individuais e a posterior consolidação das informações.
+
+O objetivo é substituir esse processo por uma aplicação Power Apps integrada ao Power Automate, Office Scripts e Excel, mantendo a estrutura atual da base e a integração existente com o Power BI.
+
+# Arquivos de referência
+
+Utilize os documentos anexados como fonte principal de contexto:
+
+- PRD_PowerApps_Planos_de_Acao_Clima_2026.md
+- Planilha anonimizada dos Planos de Ação da Pesquisa de Clima 2026.
+
+Leia e analise integralmente o PRD antes de iniciar o desenvolvimento.
+
+# Objetivo desta etapa
+
+Comece efetivamente a desenvolver o projeto, priorizando a criação de um protótipo funcional no Power Apps para validação da interface, da experiência de utilização e das regras de negócio.
+
+Não quero receber apenas um planejamento, documentação ou instruções genéricas. Quero que você execute as implementações possíveis nesta etapa.
+
+# Ferramentas e autonomia
+
+Você está autorizado a utilizar:
+
+- Servidores MCP disponíveis, especialmente os relacionados ao ecossistema Microsoft e Power Platform.
+- Power Apps e Power Automate.
+- Power Platform CLI.
+- Office Scripts.
+- Power Fx.
+- Terminal, navegador e demais ferramentas disponíveis.
+- Documentações oficiais necessárias.
+
+Investigue as ferramentas disponíveis e escolha os mecanismos mais eficientes e oficialmente suportados para desenvolver a aplicação.
+
+Está autorizada a criação e modificação de recursos em um ambiente de desenvolvimento ou teste. Não publique em produção, não altere permissões corporativas e não modifique bases oficiais.
+
+# Implementação do protótipo
+
+Desenvolva uma Canvas App contemplando:
+
+## 1. Identificação do usuário
+
+- Preparar a identificação automática pela conta corporativa.
+- Estruturar a futura associação entre e-mail corporativo, chave de rede e matrícula.
+- Utilizar identidades simuladas durante a prototipação, quando necessário.
+- Permitir testar diferentes gestores e embaixadores exclusivamente no ambiente de demonstração.
+
+## 2. Visualização dos planos de ação
+
+Cada usuário deverá visualizar somente os planos de ação sob sua responsabilidade ou para os quais possui autorização.
+
+O mesmo usuário poderá possuir múltiplas ações, e uma mesma ação poderá possuir múltiplos responsáveis autorizados.
+
+Utilize a estrutura da planilha anonimizada e as regras do PRD para representar:
+
+- Nome da ação.
+- Detalhe da ação.
+- Área.
+- Categoria.
+- Público BC/WC.
+- Data de início.
+- Data de término.
+- Status atual.
+
+## 3. Atualização de status
+
+Permitir alterar exclusivamente o status de uma ou mais ações.
+
+Os status disponíveis devem ser:
+
+- Não iniciada.
+- Em andamento.
+- Realizada.
+- Atrasada.
+- Cancelada.
+
+Implemente a seleção dos status, identificação de alterações pendentes, botão de salvamento e feedback de sucesso ou erro.
+
+Nesta etapa, simule a persistência utilizando dados de demonstração, sem realizar gravações na base oficial.
+
+Prepare a aplicação para substituir posteriormente a fonte simulada pela integração real, sem necessidade de reconstruir a interface.
+
+## 4. Regras de negócio
+
+Implemente e valide as regras definidas no PRD, especialmente:
+
+- Identificação única por ID_Acao.
+- Associação do responsável principal pela matrícula.
+- Múltiplas matrículas autorizadas por ação.
+- Permissões dos embaixadores.
+- Restrição de consulta e edição por responsável.
+- Bloqueio de edição dos demais campos.
+- Tratamento de usuários sem ações.
+- Validação dos status permitidos.
+- Salvamento de múltiplas alterações.
+
+Diferencie claramente as validações simuladas do protótipo das futuras validações de segurança que deverão ocorrer no Power Automate.
+
+## 5. Interface e experiência de utilização
+
+Desenvolva uma interface corporativa moderna, limpa, responsiva e intuitiva, priorizando a facilidade de utilização pelos gestores.
+
+Utilize a identidade visual da Usiminas:
+
+- Verde claro: #84bd00
+- Verde escuro: #257226
+- Cinza: #63666a
+
+Priorize uma tela principal contendo:
+
+- Identificação do usuário.
+- Resumo dos planos de ação.
+- Filtros por status.
+- Pesquisa por nome da ação.
+- Listagem dos planos e respectivos detalhes.
+- Seletor de status.
+- Botão para salvar alterações.
+- Feedback visual das operações.
+
+Evite complexidade desnecessária, excesso de informações e interfaces administrativas fora do escopo.
+
+Garanta boa utilização tanto em computadores quanto em dispositivos móveis.
+
+# Configurações que serão realizadas posteriormente
+
+Não fique bloqueado pela ausência das seguintes informações:
+
+- Caminho definitivo do Excel no SharePoint.
+- Caminho da base de identificação dos colaboradores.
+- Conexões corporativas definitivas.
+- Inclusão das colunas ID_Acao e Matriculas_Autorizadas na base oficial.
+- Preenchimento das matrículas dos responsáveis e embaixadores.
+- Configuração das permissões definitivas.
+- Integração final com o Power BI.
+
+Essas atividades serão realizadas posteriormente por mim.
+
+Utilize parâmetros de configuração, placeholders e dados simulados sempre que necessário.
+
+Não modifique o XLSX fornecido nem a base oficial.
+
+# Arquitetura futura
+
+Prepare a aplicação para a seguinte integração:
+
+Power Apps
+    → Power Automate
+        → Office Scripts
+            → Excel no SharePoint
+                → Power BI existente
+
+Sempre que possível, desenvolva também os scripts, fórmulas Power Fx, contratos de dados e estruturas dos fluxos que possam ser preparados independentemente das conexões definitivas.
+
+Não introduza Dataverse, SharePoint Lists ou outras tecnologias fora da arquitetura aprovada.
+
+# Critérios de conclusão desta etapa
+
+A etapa será considerada concluída quando:
+
+- Existir um protótipo funcional e navegável.
+- For possível simular diferentes gestores e embaixadores.
+- Cada usuário simulado visualizar apenas suas ações autorizadas.
+- For possível alterar e salvar múltiplos status simulados.
+- Os demais campos estiverem protegidos contra edição.
+- A interface estiver responsiva e visualmente consistente.
+- As principais regras de negócio tiverem sido testadas.
+- A estrutura estiver preparada para receber a integração real posteriormente.
+
+Priorize a criação de um Canvas App real em ambiente de desenvolvimento.
+
+Caso as ferramentas ou permissões disponíveis impeçam sua criação direta, avance com os componentes e códigos oficialmente suportados que conseguir produzir, bem como um protótipo navegável alternativo, identificando claramente essa limitação.
+
+Não interrompa todo o desenvolvimento por uma configuração pendente.
+
+# Relatório final
+
+Ao concluir, apresente objetivamente:
+
+1. O que foi implementado.
+2. Ferramentas e MCPs utilizados.
+3. Componentes e arquivos criados.
+4. Testes executados e seus resultados.
+5. O que está utilizando dados simulados.
+6. Limitações encontradas.
+7. Configurações e ações que dependem de mim.
+8. Próximos passos para integração com a base real.
+
+Comece agora a implementação. Não se limite ao planejamento.

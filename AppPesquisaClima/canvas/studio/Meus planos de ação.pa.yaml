@@ -1,0 +1,573 @@
+Screens:
+  Meus planos de ação:
+    Properties:
+      Fill: =FundoTela
+      OnVisible: |-
+        =If(!varInicializado, ClearCollect(colPendentes, {idAcao: "", statusAnterior: "", novoStatus: ""}); Clear(colPendentes); Set(varInicializado, true))
+    Children:
+      - lblMarca:
+          Control: Label
+          Properties:
+            Color: =ColorValue("#E7F2DE")
+            Font: =Font.'Segoe UI'
+            FontWeight: =FontWeight.Semibold
+            Height: =20
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingRight: =0
+            PaddingTop: =0
+            Size: =10
+            Text: ="USIMINAS  /  PESQUISA DE CLIMA 2026"
+            Width: =(Parent.Width - 2 * Max(If(Parent.Width < 860, 14, 28), (Parent.Width - 1120) / 2))
+            X: =Max(If(Parent.Width < 860, 14, 28), (Parent.Width - 1120) / 2)
+            Y: =12
+      - lblTitulo:
+          Control: Label
+          Properties:
+            Color: =Color.White
+            Font: =Font.'Segoe UI'
+            FontWeight: =FontWeight.Bold
+            Height: =42
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingRight: =0
+            PaddingTop: =0
+            Role: =TextRole.Heading1
+            Size: =If(Parent.Width < 860, 21, 26)
+            Text: ="Meus planos de ação"
+            Width: =(Parent.Width - 2 * Max(If(Parent.Width < 860, 14, 28), (Parent.Width - 1120) / 2))
+            X: =Max(If(Parent.Width < 860, 14, 28), (Parent.Width - 1120) / 2)
+            Y: =33
+      - acentoCabecalho:
+          Control: Rectangle
+          Properties:
+            Fill: =VerdeClaroUsiminas
+            Height: =3
+            Width: =Parent.Width
+            Y: =105
+      - lblConta:
+          Control: Label
+          Properties:
+            Color: =ColorValue("#E7F2DE")
+            Font: =Font.'Segoe UI'
+            Height: =18
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingRight: =0
+            PaddingTop: =0
+            Size: =10
+            Text: =If(IsBlank(ContaCorporativa.FullName), "Demonstração", "Demonstração  ·  " & ContaCorporativa.FullName)
+            Width: =(Parent.Width - 2 * Max(If(Parent.Width < 860, 14, 28), (Parent.Width - 1120) / 2))
+            X: =Max(If(Parent.Width < 860, 14, 28), (Parent.Width - 1120) / 2)
+            Y: =78
+      - selPerfil:
+          Control: Classic/DropDown
+          Properties:
+            AccessibleLabel: ="Perfil de demonstração"
+            BorderColor: =BordaSuave
+            BorderThickness: =1
+            ChevronBackground: =Color.White
+            ChevronFill: =VerdeUsiminas
+            ChevronHoverBackground: =ColorValue("#EEF5EC")
+            ChevronHoverFill: =VerdeUsiminas
+            Color: =TextoPrincipal
+            Default: =PerfilAtivo.rotulo
+            DisplayMode: =If(varProcessando, DisplayMode.Disabled, DisplayMode.Edit)
+            Fill: =Color.White
+            FocusedBorderColor: =VerdeUsiminas
+            FocusedBorderThickness: =2
+            Height: =40
+            HoverFill: =ColorValue("#EEF5EC")
+            Items: =RenameColumns(ShowColumns(PerfisDemo, rotulo), rotulo, Value)
+            Items.Value: =Value
+            OnChange: |-
+              =If(!varProcessando && !IsBlank(Self.Selected.Value) && Self.Selected.Value <> PerfilAtivo.rotulo,
+                  If(IsEmpty(colPendentes) || Confirm("Descartar as alterações pendentes?", {ConfirmButton: "Descartar", CancelButton: "Voltar"}),
+                      Set(varPerfil, LookUp(PerfisDemo, rotulo = Self.Selected.Value));
+                      Reset(txtBusca);
+                      Reset(selFiltro);
+                      Set(varProcessando, true);
+              Clear(colPendentes);
+              Set(varProcessando, false),
+                      Reset(Self)
+                  )
+              )
+            SelectionFill: =VerdeUsiminas
+            Size: =11
+            Width: =If(Parent.Width < 860, (Parent.Width - 2 * Max(If(Parent.Width < 860, 14, 28), (Parent.Width - 1120) / 2)) - 28, 218)
+            X: =Max(If(Parent.Width < 860, 14, 28), (Parent.Width - 1120) / 2) + 14
+            Y: =154
+      - txtBusca:
+          Control: Classic/TextInput
+          Properties:
+            AccessibleLabel: ="Buscar pelo nome da ação"
+            BorderColor: =BordaSuave
+            BorderThickness: =1
+            Color: =TextoPrincipal
+            Default: =""
+            DelayOutput: =true
+            DisplayMode: =If(varProcessando, DisplayMode.Disabled, DisplayMode.Edit)
+            FocusedBorderColor: =VerdeUsiminas
+            Height: =If(Parent.Width < 860, 35, 40)
+            HintText: ="Nome da ação"
+            PaddingLeft: =9
+            RadiusBottomLeft: =7
+            RadiusBottomRight: =7
+            RadiusTopLeft: =7
+            RadiusTopRight: =7
+            Size: =11
+            Width: =If(Parent.Width < 860, (Parent.Width - 2 * Max(If(Parent.Width < 860, 14, 28), (Parent.Width - 1120) / 2)) - 28, (Parent.Width - 2 * Max(If(Parent.Width < 860, 14, 28), (Parent.Width - 1120) / 2)) - 579)
+            X: =If(Parent.Width < 860, Max(If(Parent.Width < 860, 14, 28), (Parent.Width - 1120) / 2) + 14, Max(If(Parent.Width < 860, 14, 28), (Parent.Width - 1120) / 2) + 244)
+            Y: =If(Parent.Width < 860, 215, 154)
+      - selFiltro:
+          Control: Classic/DropDown
+          Properties:
+            AccessibleLabel: ="Filtrar por status registrado"
+            BorderColor: =BordaSuave
+            BorderThickness: =1
+            ChevronBackground: =Color.White
+            ChevronFill: =VerdeUsiminas
+            ChevronHoverBackground: =ColorValue("#EEF5EC")
+            ChevronHoverFill: =VerdeUsiminas
+            Color: =TextoPrincipal
+            Default: ="Todos os status"
+            DisplayMode: =If(varProcessando, DisplayMode.Disabled, DisplayMode.Edit)
+            Fill: =Color.White
+            FocusedBorderColor: =VerdeUsiminas
+            FocusedBorderThickness: =2
+            Height: =If(Parent.Width < 860, 33, 40)
+            HoverFill: =ColorValue("#EEF5EC")
+            Items: =FiltrosStatus
+            Items.Value: =Value
+            SelectionFill: =VerdeUsiminas
+            Size: =11
+            Width: =If(Parent.Width < 860, (Parent.Width - 2 * Max(If(Parent.Width < 860, 14, 28), (Parent.Width - 1120) / 2)) - 134, 182)
+            X: =If(Parent.Width < 860, Max(If(Parent.Width < 860, 14, 28), (Parent.Width - 1120) / 2) + 14, Max(If(Parent.Width < 860, 14, 28), (Parent.Width - 1120) / 2) + (Parent.Width - 2 * Max(If(Parent.Width < 860, 14, 28), (Parent.Width - 1120) / 2)) - 323)
+            Y: =If(Parent.Width < 860, 269, 154)
+      - btnAtualizar:
+          Control: Classic/Button
+          Properties:
+            BorderColor: =VerdeUsiminas
+            BorderThickness: =1
+            Color: =VerdeUsiminas
+            DisplayMode: =If(varProcessando, DisplayMode.Disabled, DisplayMode.Edit)
+            Fill: =Color.White
+            FocusedBorderColor: =VerdeUsiminas
+            FocusedBorderThickness: =2
+            Font: =Font.'Segoe UI'
+            Height: =If(Parent.Width < 860, 33, 40)
+            HoverColor: =VerdeUsiminas
+            HoverFill: =ColorValue("#EBF4E9")
+            OnSelect: |-
+              =If(IsEmpty(colPendentes) || Confirm("Descartar as alterações pendentes?", {ConfirmButton: "Descartar", CancelButton: "Voltar"}),
+              Set(varProcessando, true);
+              Clear(colPendentes);
+              Set(varProcessando, false)
+              )
+            PaddingLeft: =6
+            PaddingRight: =6
+            RadiusBottomLeft: =8
+            RadiusBottomRight: =8
+            RadiusTopLeft: =8
+            RadiusTopRight: =8
+            Size: =11
+            Text: ="Atualizar"
+            Width: =If(Parent.Width < 860, 92, 115)
+            X: =Max(If(Parent.Width < 860, 14, 28), (Parent.Width - 1120) / 2) + (Parent.Width - 2 * Max(If(Parent.Width < 860, 14, 28), (Parent.Width - 1120) / 2)) - If(Parent.Width < 860, 106, 129)
+            Y: =If(Parent.Width < 860, 269, 154)
+      - lblResumo:
+          Control: Label
+          Properties:
+            Color: =TextoPrincipal
+            Font: =Font.'Segoe UI'
+            FontWeight: =FontWeight.Semibold
+            Height: =29
+            Live: =Live.Polite
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingRight: =0
+            PaddingTop: =0
+            Size: =13
+            Text: =CountRows(AcoesAutorizadas) & If(CountRows(AcoesAutorizadas) = 1, " ação autorizada", " ações autorizadas")
+            Width: =(Parent.Width - 2 * Max(If(Parent.Width < 860, 14, 28), (Parent.Width - 1120) / 2))
+            X: =Max(If(Parent.Width < 860, 14, 28), (Parent.Width - 1120) / 2)
+            Y: =If(Parent.Width < 860, 317, 226)
+      - fundoFiltros:
+          Control: Rectangle
+          Properties:
+            BorderColor: =BordaSuave
+            BorderThickness: =1
+            Fill: =Color.White
+            Height: =If(Parent.Width < 860, 185, 86)
+            Width: =(Parent.Width - 2 * Max(If(Parent.Width < 860, 14, 28), (Parent.Width - 1120) / 2))
+            X: =Max(If(Parent.Width < 860, 14, 28), (Parent.Width - 1120) / 2)
+            Y: =122
+      - lblPerfil:
+          Control: Label
+          Properties:
+            Color: =TextoPrincipal
+            Font: =Font.'Segoe UI'
+            FontWeight: =FontWeight.Semibold
+            Height: =22
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingRight: =0
+            PaddingTop: =0
+            Size: =11
+            Text: ="Perfil de demonstração"
+            Width: =If(Parent.Width < 860, (Parent.Width - 2 * Max(If(Parent.Width < 860, 14, 28), (Parent.Width - 1120) / 2)) - 28, 218)
+            X: =Max(If(Parent.Width < 860, 14, 28), (Parent.Width - 1120) / 2) + 14
+            Y: =131
+      - lblBusca:
+          Control: Label
+          Properties:
+            Color: =TextoPrincipal
+            Font: =Font.'Segoe UI'
+            FontWeight: =FontWeight.Semibold
+            Height: =22
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingRight: =0
+            PaddingTop: =0
+            Size: =11
+            Text: ="Buscar ação"
+            Width: =If(Parent.Width < 860, (Parent.Width - 2 * Max(If(Parent.Width < 860, 14, 28), (Parent.Width - 1120) / 2)) - 28, (Parent.Width - 2 * Max(If(Parent.Width < 860, 14, 28), (Parent.Width - 1120) / 2)) - 570)
+            X: =If(Parent.Width < 860, Max(If(Parent.Width < 860, 14, 28), (Parent.Width - 1120) / 2) + 14, Max(If(Parent.Width < 860, 14, 28), (Parent.Width - 1120) / 2) + 244)
+            Y: =If(Parent.Width < 860, 196, 131)
+      - lblFiltro:
+          Control: Label
+          Properties:
+            Color: =TextoPrincipal
+            Font: =Font.'Segoe UI'
+            FontWeight: =FontWeight.Semibold
+            Height: =18
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingRight: =0
+            PaddingTop: =0
+            Size: =10
+            Text: ="Status registrado"
+            Width: =122
+            X: =If(Parent.Width < 860, Max(If(Parent.Width < 860, 14, 28), (Parent.Width - 1120) / 2) + 14, Max(If(Parent.Width < 860, 14, 28), (Parent.Width - 1120) / 2) + (Parent.Width - 2 * Max(If(Parent.Width < 860, 14, 28), (Parent.Width - 1120) / 2)) - 323)
+            Y: =If(Parent.Width < 860, 251, 131)
+      - lblVazio:
+          Control: Label
+          Properties:
+            Color: =TextoPrincipal
+            Font: =Font.'Segoe UI'
+            FontWeight: =FontWeight.Semibold
+            Height: =26
+            Live: =Live.Polite
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingRight: =0
+            PaddingTop: =0
+            Size: =11
+            Text: =If(IsBlank(PerfilAtivo.matricula), "Perfil sem vínculo de matrícula", IsEmpty(AcoesAutorizadas), "Nenhuma ação atribuída", "Nenhuma ação encontrada")
+            Visible: |-
+              =IsEmpty(Filter(AcoesAutorizadas,
+                  (IsBlank(TrimEnds(txtBusca.Text)) || TrimEnds(txtBusca.Text) in nomeAcao) &&
+                  (selFiltro.Selected.Value = "Todos os status" ||
+                   selFiltro.Selected.Value = Coalesce(status, "Sem status"))))
+            Width: =(Parent.Width - 2 * Max(If(Parent.Width < 860, 14, 28), (Parent.Width - 1120) / 2)) - 28
+            X: =Max(If(Parent.Width < 860, 14, 28), (Parent.Width - 1120) / 2) + 14
+            Y: =If(Parent.Width < 860, 317, 226) + 46
+      - galAcoes:
+          Control: Gallery
+          Variant: Vertical
+          Properties:
+            AccessibleLabel: ="Planos de ação autorizados"
+            Fill: =FundoTela
+            Height: =Max(44, Parent.Height - (If(Parent.Width < 860, 317, 226) + 101))
+            Items: |-
+              =Filter(AcoesAutorizadas,
+                  (IsBlank(TrimEnds(txtBusca.Text)) || TrimEnds(txtBusca.Text) in nomeAcao) &&
+                  (selFiltro.Selected.Value = "Todos os status" ||
+                   selFiltro.Selected.Value = Coalesce(status, "Sem status")))
+            TabIndex: =0
+            TemplatePadding: =4
+            TemplateSize: =If(Self.Width < 700, 218, 153)
+            Visible: |-
+              =!IsEmpty(Filter(AcoesAutorizadas,
+                  (IsBlank(TrimEnds(txtBusca.Text)) || TrimEnds(txtBusca.Text) in nomeAcao) &&
+                  (selFiltro.Selected.Value = "Todos os status" ||
+                   selFiltro.Selected.Value = Coalesce(status, "Sem status"))))
+            Width: =(Parent.Width - 2 * Max(If(Parent.Width < 860, 14, 28), (Parent.Width - 1120) / 2))
+            X: =Max(If(Parent.Width < 860, 14, 28), (Parent.Width - 1120) / 2)
+            Y: =If(Parent.Width < 860, 317, 226) + 32
+          Children:
+            - lblAcao:
+                Control: Label
+                Properties:
+                  Color: =TextoPrincipal
+                  Font: =Font.'Segoe UI'
+                  FontWeight: =FontWeight.Semibold
+                  Height: =38
+                  PaddingBottom: =0
+                  PaddingLeft: =0
+                  PaddingRight: =0
+                  PaddingTop: =0
+                  Role: =TextRole.Heading2
+                  Size: =14
+                  Text: =ThisItem.nomeAcao
+                  Width: =If(Parent.TemplateWidth >= 700, (Parent.TemplateWidth - 6) - 238, (Parent.TemplateWidth - 6) - 28)
+                  X: =14
+                  Y: =10
+            - lblMetadados:
+                Control: Label
+                Properties:
+                  Color: =CinzaUsiminas
+                  Font: =Font.'Segoe UI'
+                  Height: =19
+                  PaddingBottom: =0
+                  PaddingLeft: =0
+                  PaddingRight: =0
+                  PaddingTop: =0
+                  Size: =10
+                  Text: =ThisItem.macroArea & "  ·  " & ThisItem.categoria & "  ·  " & ThisItem.publico
+                  Width: =If(Parent.TemplateWidth >= 700, (Parent.TemplateWidth - 6) - 238, (Parent.TemplateWidth - 6) - 28)
+                  X: =14
+                  Y: =48
+            - lblPrazo:
+                Control: Label
+                Properties:
+                  Color: =CinzaUsiminas
+                  Font: =Font.'Segoe UI'
+                  Height: =19
+                  PaddingBottom: =0
+                  PaddingLeft: =0
+                  PaddingRight: =0
+                  PaddingTop: =0
+                  Size: =10
+                  Text: =If(IsBlank(ThisItem.dataInicio), "—", Text(DateValue(ThisItem.dataInicio, "en-US"), "dd/mm/yyyy")) & " a " & If(IsBlank(ThisItem.dataFim), "—", Text(DateValue(ThisItem.dataFim, "en-US"), "dd/mm/yyyy"))
+                  Width: =If(Parent.TemplateWidth >= 700, (Parent.TemplateWidth - 6) - 238, (Parent.TemplateWidth - 6) - 28)
+                  X: =14
+                  Y: =68
+            - lblDetalhe:
+                Control: Label
+                Properties:
+                  Color: =TextoPrincipal
+                  Font: =Font.'Segoe UI'
+                  Height: =If(Parent.TemplateWidth >= 700, 46, 33)
+                  Overflow: =Overflow.Scroll
+                  PaddingBottom: =0
+                  PaddingLeft: =0
+                  PaddingRight: =0
+                  PaddingTop: =0
+                  Size: =10
+                  Text: =ThisItem.detalheAcao
+                  Tooltip: =ThisItem.detalheAcao
+                  VerticalAlign: =VerticalAlign.Top
+                  Width: =If(Parent.TemplateWidth >= 700, (Parent.TemplateWidth - 6) - 238, (Parent.TemplateWidth - 6) - 28)
+                  X: =14
+                  Y: =91
+            - linhaAcao:
+                Control: Rectangle
+                Properties:
+                  Fill: =If(ThisItem.idAcao in colPendentes.idAcao, VerdeClaroUsiminas, ColorValue("#D9E5D8"))
+                  Height: =Parent.TemplateHeight - 9
+                  Width: =4
+                  X: =2
+                  Y: =1
+            - lblRegistrado:
+                Control: Label
+                Properties:
+                  Color: =Switch(ThisItem.status, "Realizada", ColorValue("#257226"), "Atrasada", ColorValue("#864A05"), "Em andamento", ColorValue("#244C69"), CinzaUsiminas)
+                  Fill: =Switch(ThisItem.status, "Realizada", ColorValue("#EDF6EA"), "Atrasada", ColorValue("#FFF0DF"), "Em andamento", ColorValue("#EDF4FA"), ColorValue("#EFF2EF"))
+                  Font: =Font.'Segoe UI'
+                  FontWeight: =FontWeight.Semibold
+                  Height: =24
+                  PaddingBottom: =0
+                  PaddingLeft: =8
+                  PaddingRight: =0
+                  PaddingTop: =0
+                  Size: =10
+                  Text: = "Registrado  ·  " & Coalesce(ThisItem.status, "Sem status") & If(ThisItem.idAcao in colPendentes.idAcao, "  ·  Pendente", "")
+                  Width: =If(Parent.TemplateWidth >= 700, 190, (Parent.TemplateWidth - 6) - 28)
+                  X: =If(Parent.TemplateWidth >= 700, Parent.TemplateWidth - 209, 14)
+                  Y: =If(Parent.TemplateWidth >= 700, 24, 128)
+            - selStatus:
+                Control: Classic/DropDown
+                Properties:
+                  AccessibleLabel: ="Status de " & ThisItem.nomeAcao & " (" & ThisItem.idAcao & ")"
+                  BorderColor: =BordaSuave
+                  BorderThickness: =1
+                  ChevronBackground: =Color.White
+                  ChevronFill: =VerdeUsiminas
+                  ChevronHoverBackground: =ColorValue("#EEF5EC")
+                  ChevronHoverFill: =VerdeUsiminas
+                  Color: =TextoPrincipal
+                  Default: =Coalesce(LookUp(colPendentes, idAcao = ThisItem.idAcao, novoStatus), ThisItem.status, "Sem status")
+                  DisplayMode: =If(varProcessando, DisplayMode.Disabled, DisplayMode.Edit)
+                  Fill: =Color.White
+                  FocusedBorderColor: =VerdeUsiminas
+                  FocusedBorderThickness: =2
+                  Height: =42
+                  HoverFill: =ColorValue("#EEF5EC")
+                  Items: |-
+                    =If(IsBlank(ThisItem.status) || !(ThisItem.status in OpcoesStatus.Value), Ungroup(Table({opcoes: [Coalesce(ThisItem.status, "Sem status")]}, {opcoes: OpcoesStatus}), opcoes), OpcoesStatus)
+                  Items.Value: =Value
+                  OnChange: |-
+                    =With({alvo: ThisItem, novo: Self.Selected.Value},
+                        If(!varProcessando && !IsBlank(alvo.idAcao),
+                            RemoveIf(colPendentes, idAcao = alvo.idAcao);
+                            If(novo in OpcoesStatus.Value && novo <> Coalesce(alvo.status, ""),
+                                Collect(colPendentes, {idAcao: alvo.idAcao, statusAnterior: Coalesce(alvo.status, ""), novoStatus: novo}))
+                        )
+                    )
+                  SelectionFill: =VerdeUsiminas
+                  Size: =11
+                  Width: =If(Parent.TemplateWidth >= 700, 190, (Parent.TemplateWidth - 6) - 28)
+                  X: =If(Parent.TemplateWidth >= 700, Parent.TemplateWidth - 209, 14)
+                  Y: =If(Parent.TemplateWidth >= 700, 24, 128) + 30
+            - fundoAcao:
+                Control: Rectangle
+                Properties:
+                  BorderColor: =BordaSuave
+                  BorderThickness: =1
+                  Fill: =Color.White
+                  Height: =Parent.TemplateHeight - 9
+                  Width: =(Parent.TemplateWidth - 6)
+                  X: =2
+                  Y: =1
+      - fundoCabecalho:
+          Control: Rectangle
+          Properties:
+            Fill: =VerdeUsiminas
+            Height: =105
+            Width: =Parent.Width
+      - fundoVazio:
+          Control: Rectangle
+          Properties:
+            BorderColor: =BordaSuave
+            BorderThickness: =1
+            Fill: =Color.White
+            Height: =98
+            Visible: |-
+              =IsEmpty(Filter(AcoesAutorizadas,
+                  (IsBlank(TrimEnds(txtBusca.Text)) || TrimEnds(txtBusca.Text) in nomeAcao) &&
+                  (selFiltro.Selected.Value = "Todos os status" ||
+                   selFiltro.Selected.Value = Coalesce(status, "Sem status"))))
+            Width: =(Parent.Width - 2 * Max(If(Parent.Width < 860, 14, 28), (Parent.Width - 1120) / 2))
+            X: =Max(If(Parent.Width < 860, 14, 28), (Parent.Width - 1120) / 2)
+            Y: =If(Parent.Width < 860, 317, 226) + 32
+      - lblDetalheVazio:
+          Control: Label
+          Properties:
+            Color: =CinzaUsiminas
+            Font: =Font.'Segoe UI'
+            Height: =40
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingRight: =0
+            PaddingTop: =0
+            Size: =11
+            Text: =If(IsBlank(PerfilAtivo.matricula), "Selecione outro perfil de demonstração.", IsEmpty(AcoesAutorizadas), "As ações autorizadas aparecerão aqui.", "Revise o nome buscado ou o status selecionado.")
+            Visible: |-
+              =IsEmpty(Filter(AcoesAutorizadas,
+                  (IsBlank(TrimEnds(txtBusca.Text)) || TrimEnds(txtBusca.Text) in nomeAcao) &&
+                  (selFiltro.Selected.Value = "Todos os status" ||
+                   selFiltro.Selected.Value = Coalesce(status, "Sem status"))))
+            Width: =(Parent.Width - 2 * Max(If(Parent.Width < 860, 14, 28), (Parent.Width - 1120) / 2)) - 28
+            X: =Max(If(Parent.Width < 860, 14, 28), (Parent.Width - 1120) / 2) + 14
+            Y: =If(Parent.Width < 860, 317, 226) + 72
+      - fundoRodape:
+          Control: Rectangle
+          Properties:
+            Fill: =Color.White
+            Height: =62
+            Width: =Parent.Width
+            Y: =Parent.Height - 62
+      - lblPendencias:
+          Control: Label
+          Properties:
+            Color: =CinzaUsiminas
+            Font: =Font.'Segoe UI'
+            Height: =42
+            Live: =Live.Polite
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingRight: =0
+            PaddingTop: =0
+            Size: =10
+            Text: =If(IsEmpty(colPendentes), "Sem pendências", CountRows(colPendentes) & If(CountRows(colPendentes) = 1, " alteração pendente", " alterações pendentes"))
+            Width: =(Parent.Width - 2 * Max(If(Parent.Width < 860, 14, 28), (Parent.Width - 1120) / 2)) - 164
+            X: =Max(If(Parent.Width < 860, 14, 28), (Parent.Width - 1120) / 2)
+            Y: =Parent.Height - 52
+      - btnSalvar:
+          Control: Classic/Button
+          Properties:
+            BorderColor: =VerdeUsiminas
+            BorderThickness: =1
+            Color: =Color.White
+            DisabledBorderColor: =ColorValue("#DDE4DB")
+            DisabledColor: =ColorValue("#4C584D")
+            DisabledFill: =ColorValue("#E7ECE6")
+            DisplayMode: =If(varProcessando || IsEmpty(colPendentes), DisplayMode.Disabled, DisplayMode.Edit)
+            Fill: =VerdeUsiminas
+            FocusedBorderColor: =VerdeUsiminas
+            FocusedBorderThickness: =2
+            Font: =Font.'Segoe UI'
+            Height: =42
+            HoverFill: =ColorValue("#1A5720")
+            OnSelect: |-
+              =If(!varProcessando && !IsEmpty(colPendentes),
+                  Set(varProcessando, true);
+                  If(
+                      CountIf(colPendentes As mudanca,
+                          CountIf(BaseDemo, idAcao = mudanca.idAcao) <> 1 ||
+                          !(mudanca.novoStatus in OpcoesStatus.Value) ||
+                          IsBlank(PerfilAtivo.matricula) ||
+                          With({acao: LookUp(BaseDemo, idAcao = mudanca.idAcao)},
+                              !(acao.responsavel = PerfilAtivo.matricula ||
+                                  CountIf(Split(acao.autorizados, ";"), TrimEnds(Value) = PerfilAtivo.matricula) > 0))
+                      ) > 0,
+                      Notify("Uma alteração não é válida para este perfil.", NotificationType.Error),
+                      CountIf(colPendentes As mudanca,
+                          With({atual: LookUp(BaseDemo, idAcao = mudanca.idAcao, status)},
+                              Coalesce(atual, "") <> Coalesce(mudanca.statusAnterior, "") && atual <> mudanca.novoStatus)
+                      ) > 0,
+                      RemoveIf(colPendentes As mudanca,
+                          With({acao: LookUp(AcoesAutorizadas, idAcao = mudanca.idAcao)},
+                              IsBlank(acao.idAcao) || Coalesce(acao.status, "") <> Coalesce(mudanca.statusAnterior, "")));
+                      Notify("O status mudou. Confira os valores atuais antes de tentar novamente.", NotificationType.Error),
+                      IfError(
+                          Set(varBaseDemo,
+                              ForAll(BaseDemo As acao,
+                                  With({mudanca: LookUp(colPendentes, idAcao = acao.idAcao)},
+                                      If(IsBlank(mudanca.idAcao), acao, Patch(acao, {status: mudanca.novoStatus}))
+                                  )
+                              )
+                          );
+                          If(CountIf(colPendentes As mudanca,
+                              LookUp(BaseDemo, idAcao = mudanca.idAcao, status) <> mudanca.novoStatus) = 0,
+                              Clear(colPendentes);
+                              Notify("Alterações salvas na demonstração.", NotificationType.Success),
+                              Notify("Gravação não confirmada. Confira os status atuais.", NotificationType.Error)
+                          ),
+                          Notify("Gravação não confirmada. Confira os status atuais.", NotificationType.Error)
+                      );
+                      RemoveIf(colPendentes As mudanca,
+                          With({acao: LookUp(AcoesAutorizadas, idAcao = mudanca.idAcao)},
+                              IsBlank(acao.idAcao) || Coalesce(acao.status, "") <> Coalesce(mudanca.statusAnterior, "")))
+                  );
+                  Set(varProcessando, false)
+              )
+            PaddingLeft: =6
+            PaddingRight: =6
+            RadiusBottomLeft: =8
+            RadiusBottomRight: =8
+            RadiusTopLeft: =8
+            RadiusTopRight: =8
+            Size: =11
+            Text: ="Salvar alterações"
+            Width: =150
+            X: =Max(If(Parent.Width < 860, 14, 28), (Parent.Width - 1120) / 2) + (Parent.Width - 2 * Max(If(Parent.Width < 860, 14, 28), (Parent.Width - 1120) / 2)) - 150
+            Y: =Parent.Height - 52
+      - linhaRodape:
+          Control: Rectangle
+          Properties:
+            Fill: =BordaSuave
+            Height: =1
+            Width: =Parent.Width
+            Y: =Parent.Height - 62
