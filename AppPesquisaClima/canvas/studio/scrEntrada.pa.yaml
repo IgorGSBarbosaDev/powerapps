@@ -1,0 +1,245 @@
+Screens:
+  scrEntrada:
+    Properties:
+      Fill: =If(LayoutEstreitoEntrada, FundoTela, ColorValue("#D9DCD8"))
+      OnVisible: =Set(varErroAcesso, Blank())
+    Children:
+      - fundoTelaEntrada:
+          Control: Rectangle
+          Properties:
+            Fill: =FundoTela
+            Height: =If(LayoutEstreitoEntrada, Parent.Height, Min(Parent.Height, 740))
+            Width: =If(LayoutEstreitoEntrada, Parent.Width, Min(448, Parent.Width - 32))
+            X: =(Parent.Width - Self.Width) / 2
+            Y: =(Parent.Height - Self.Height) / 2
+      - faixaCabecalhoEntrada:
+          Control: Rectangle
+          Properties:
+            Fill: =VerdeUsiminas
+            Height: =142 * EscalaEntrada
+            Width: =fundoTelaEntrada.Width
+            X: =fundoTelaEntrada.X
+            Y: =fundoTelaEntrada.Y
+      - marcaVerdeAcessoEntrada:
+          Control: Rectangle
+          Properties:
+            Fill: =VerdeClaroUsiminas
+            Height: =10 * EscalaEntrada
+            Width: =10 * EscalaEntrada
+            X: =fundoTelaEntrada.X + 20 * EscalaEntrada
+            Y: =fundoTelaEntrada.Y + 37 * EscalaEntrada
+      - lblPesquisaEntrada:
+          Control: Label
+          Properties:
+            Color: =Color.White
+            Font: =Font.'Segoe UI'
+            FontWeight: =FontWeight.Bold
+            Height: =20 * EscalaEntrada
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingRight: =0
+            PaddingTop: =0
+            Size: =9 * EscalaEntrada
+            Text: ="USIMINAS"
+            Width: =100 * EscalaEntrada
+            X: =marcaVerdeAcessoEntrada.X + 18 * EscalaEntrada
+            Y: =marcaVerdeAcessoEntrada.Y - 5 * EscalaEntrada
+      - lblAcessoEntrada:
+          Control: Label
+          Properties:
+            Color: =Color.White
+            Font: =Font.'Segoe UI'
+            FontWeight: =FontWeight.Bold
+            Height: =36 * EscalaEntrada
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingRight: =0
+            PaddingTop: =0
+            Role: =TextRole.Heading1
+            Size: =If(fundoTelaEntrada.Width / EscalaEntrada < 345, 16, 19) * EscalaEntrada
+            Text: ="Pesquisa de Clima"
+            Width: =If(fundoTelaEntrada.Width / EscalaEntrada < 345, 199, 222) * EscalaEntrada
+            X: =fundoTelaEntrada.X + 20 * EscalaEntrada
+            Y: =fundoTelaEntrada.Y + 60 * EscalaEntrada
+      - lblAnoAcessoEntrada:
+          Control: Label
+          Properties:
+            Color: =ColorFade(VerdeClaroUsiminas, 0.47)
+            Font: =Font.'Segoe UI'
+            FontWeight: =FontWeight.Bold
+            Height: =36 * EscalaEntrada
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingRight: =0
+            PaddingTop: =0
+            Size: =lblAcessoEntrada.Size
+            Text: ="2026"
+            Width: =74 * EscalaEntrada
+            X: =lblAcessoEntrada.X + lblAcessoEntrada.Width
+            Y: =lblAcessoEntrada.Y
+      - lblDescricaoAcessoEntrada:
+          Control: Label
+          Properties:
+            Color: =Color.White
+            Font: =Font.'Segoe UI'
+            Height: =22 * EscalaEntrada
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingRight: =0
+            PaddingTop: =0
+            Size: =10 * EscalaEntrada
+            Text: ="Acompanhamento dos planos de ação"
+            Width: =fundoTelaEntrada.Width - 40 * EscalaEntrada
+            X: =fundoTelaEntrada.X + 20 * EscalaEntrada
+            Y: =fundoTelaEntrada.Y + 100 * EscalaEntrada
+      - lblChaveEntrada:
+          Control: Label
+          Properties:
+            Color: =TextoPrincipal
+            Font: =Font.'Segoe UI'
+            FontWeight: =FontWeight.Semibold
+            Height: =24 * EscalaEntrada
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingRight: =0
+            PaddingTop: =0
+            Size: =11 * EscalaEntrada
+            Text: ="Chave de rede"
+            Width: =fundoTelaEntrada.Width - 40 * EscalaEntrada
+            X: =fundoTelaEntrada.X + 20 * EscalaEntrada
+            Y: =fundoTelaEntrada.Y + 163 * EscalaEntrada
+      - txtChaveRede:
+          Control: Classic/TextInput
+          Properties:
+            AccessibleLabel: ="Chave de rede"
+            BorderColor: =If(IsBlank(varErroAcesso), CinzaUsiminas, CorErro)
+            BorderThickness: =1
+            Color: =TextoPrincipal
+            Default: =""
+            FocusedBorderColor: =VerdeUsiminas
+            Font: =Font.'Segoe UI'
+            Height: =44 * EscalaEntrada
+            HintText: |-
+              ="Ex.: T00123"
+            MaxLength: =10
+            OnChange: =Set(varErroAcesso, Blank())
+            RadiusBottomLeft: =4 * EscalaEntrada
+            RadiusBottomRight: =4 * EscalaEntrada
+            RadiusTopLeft: =4 * EscalaEntrada
+            RadiusTopRight: =4 * EscalaEntrada
+            Size: =12 * EscalaEntrada
+            Width: =fundoTelaEntrada.Width - 40 * EscalaEntrada
+            X: =fundoTelaEntrada.X + 20 * EscalaEntrada
+            Y: =lblChaveEntrada.Y + lblChaveEntrada.Height + 4 * EscalaEntrada
+      - lblErroAcessoEntrada:
+          Control: Label
+          Properties:
+            Color: =If(IsBlank(varErroAcesso), CinzaUsiminas, CorErro)
+            Font: =Font.'Segoe UI'
+            Height: =If(IsBlank(varErroAcesso), 26 * EscalaEntrada, 37 * EscalaEntrada)
+            Live: =Live.Polite
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingRight: =0
+            PaddingTop: =0
+            Size: =9 * EscalaEntrada
+            Text: =Coalesce(varErroAcesso, "Use a mesma chave do login da rede Usiminas.")
+            Width: =fundoTelaEntrada.Width - 40 * EscalaEntrada
+            X: =fundoTelaEntrada.X + 20 * EscalaEntrada
+            Y: =txtChaveRede.Y + txtChaveRede.Height + 4 * EscalaEntrada
+      - btnAcessarPlanos:
+          Control: Classic/Button
+          Properties:
+            BorderColor: =BordaSuave
+            BorderThickness: =0
+            Color: =Color.White
+            DisabledBorderColor: =BordaSuave
+            DisabledColor: =CinzaUsiminas
+            DisabledFill: =ColorValue("#E4E6E3")
+            DisplayMode: =If(Len(TrimEnds(txtChaveRede.Text)) < 4, DisplayMode.Disabled, DisplayMode.Edit)
+            Fill: =VerdeUsiminas
+            FocusedBorderColor: =TextoPrincipal
+            FocusedBorderThickness: =2
+            Font: =Font.'Segoe UI'
+            Height: =44 * EscalaEntrada
+            HoverColor: =Color.White
+            HoverFill: =VerdeProfundo
+            OnSelect: |-
+              =With({chave: Upper(TrimEnds(txtChaveRede.Text))},
+                  If(
+                      IsBlank(ContaCorporativa.Email) || !(chave in ["T00123", "T00456"]),
+                      Set(varErroAcesso, "Chave não autorizada. Verifique a digitação ou procure o RH."),
+                      Set(varBaseDemo, Table(
+                          {idAcao: "PA-000001", nomeAcao: "Melhorar a comunicação de turno", status: "Em andamento", responsavel: "00123", area: "Laminação a Frio", prazo: "30/01/2027"},
+                          {idAcao: "PA-000002", nomeAcao: "Revisar a trilha de integração", status: "Não iniciada", responsavel: "00123", area: "Laminação a Frio", prazo: "15/02/2027"},
+                          {idAcao: "PA-000003", nomeAcao: "Melhorar a comunicação de turno", status: "Atrasada", responsavel: "00123", area: "Manutenção Central", prazo: "10/12/2026"},
+                          {idAcao: "PA-000004", nomeAcao: "Criar um canal de escuta", status: "", responsavel: "", area: "", prazo: ""},
+                          {idAcao: "PA-000005", nomeAcao: "Revisar a rotina de feedback", status: "Realizada", responsavel: "001234", area: "", prazo: ""},
+                          {idAcao: "PA-000006", nomeAcao: "Atualizar materiais de apoio", status: "Cancelada", responsavel: "", area: "", prazo: ""},
+                          {idAcao: "PA-000007", nomeAcao: "Revisar indicadores de acompanhamento", status: "Não iniciada", responsavel: "", area: "", prazo: ""},
+                          {idAcao: "PA-000008", nomeAcao: "Organizar o calendário de desenvolvimento", status: "Realizada", responsavel: "00123", area: "Laminação a Frio", prazo: "20/11/2026"}
+                        ));
+                      Set(varMatricula, If(chave = "T00123", "00123", "00456"));
+                      Set(varErroAcesso, Blank());
+                      ClearCollect(colPendentes, {idAcao: "", statusAnterior: "", novoStatus: ""});
+                      Clear(colPendentes);
+                      Reset(txtChaveRede);
+                      Navigate(scrMeusPlanos, ScreenTransition.Fade)
+                  )
+              )
+            PressedColor: =Color.White
+            PressedFill: =VerdeProfundo
+            RadiusBottomLeft: =4 * EscalaEntrada
+            RadiusBottomRight: =4 * EscalaEntrada
+            RadiusTopLeft: =4 * EscalaEntrada
+            RadiusTopRight: =4 * EscalaEntrada
+            Size: =11 * EscalaEntrada
+            Text: ="Acessar meus planos"
+            Width: =fundoTelaEntrada.Width - 40 * EscalaEntrada
+            X: =fundoTelaEntrada.X + 20 * EscalaEntrada
+            Y: =lblErroAcessoEntrada.Y + lblErroAcessoEntrada.Height + 9 * EscalaEntrada
+      - cartaoChavesDemoEntrada:
+          Control: Rectangle
+          Properties:
+            BorderColor: =BordaSuave
+            BorderStyle: =BorderStyle.Dashed
+            BorderThickness: =1
+            Fill: =Color.White
+            Height: =88 * EscalaEntrada
+            Visible: =Self.Y + Self.Height <= fundoTelaEntrada.Y + fundoTelaEntrada.Height - 6
+            Width: =fundoTelaEntrada.Width - 40 * EscalaEntrada
+            X: =fundoTelaEntrada.X + 20 * EscalaEntrada
+            Y: =Max(btnAcessarPlanos.Y + btnAcessarPlanos.Height + 18 * EscalaEntrada, fundoTelaEntrada.Y + fundoTelaEntrada.Height - 107 * EscalaEntrada)
+      - lblTituloChavesDemoEntrada:
+          Control: Label
+          Properties:
+            Color: =TextoPrincipal
+            Font: =Font.'Segoe UI'
+            FontWeight: =FontWeight.Semibold
+            Height: =21 * EscalaEntrada
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingRight: =0
+            PaddingTop: =0
+            Size: =10 * EscalaEntrada
+            Text: ="Chaves de demonstração"
+            Visible: =cartaoChavesDemoEntrada.Visible
+            Width: =cartaoChavesDemoEntrada.Width - 24 * EscalaEntrada
+            X: =cartaoChavesDemoEntrada.X + 12 * EscalaEntrada
+            Y: =cartaoChavesDemoEntrada.Y + 7 * EscalaEntrada
+      - lblChavesDemoEntrada:
+          Control: Label
+          Properties:
+            Color: =CinzaUsiminas
+            Font: =Font.'Segoe UI'
+            Height: =43 * EscalaEntrada
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingRight: =0
+            PaddingTop: =0
+            Size: =9 * EscalaEntrada
+            Text: ="T00123  •  Com planos atribuídos" & Char(10) & "T00456  •  Sem planos atribuídos"
+            Visible: =cartaoChavesDemoEntrada.Visible
+            Width: =lblTituloChavesDemoEntrada.Width
+            X: =lblTituloChavesDemoEntrada.X
+            Y: =lblTituloChavesDemoEntrada.Y + lblTituloChavesDemoEntrada.Height

@@ -4,27 +4,17 @@ O RH consolida em Excel no SharePoint os planos de ação BC e WC acompanhados p
 
 ## Demonstração navegável
 
-O [comparador de visuais](prototipo/comparar-visuais.html) reúne três propostas interativas em um único HTML. Alterne entre lista compacta, quadro por status e lista com painel de detalhes. Os três visuais compartilham perfis, filtros e mudanças simuladas enquanto a página estiver aberta. Use **Simular celular** para comparar o layout estreito.
-
-Abra [prototipo/index.html](prototipo/index.html) no Chrome ou Edge. A demonstração funciona localmente com dados sintéticos e salva os status no armazenamento do navegador. Para iniciar com uma base limpa, use um perfil de navegador separado ou limpe somente a chave local `pesquisa-clima-2026-demo-v1`.
-
-| Perfil | Resultado esperado na base inicial |
-| --- | --- |
-| Ana, gestora | Quatro ações, duas com o mesmo nome e IDs distintos |
-| Bruno, gestor | Duas ações próprias ou concedidas explicitamente |
-| Carla, embaixadora | Duas ações concedidas, uma compartilhada com Ana e outra sem responsável principal |
-| Diego, gestor | Sem ações atribuídas |
-| Perfil sem vínculo | Consulta recusada e orientação ao RH |
-
-A tela mostra nome, descrição, área, categoria, público BC/WC, início, término e status registrado. Busque pelo nome, filtre por status e expanda os detalhes. Os cinco status aparecem na seleção. O botão de salvar habilita somente quando há pendências. Na troca de perfil ou atualização da consulta, confirme o descarte das alterações em andamento. A demonstração valida o lote, confirma a leitura depois de gravar e só então apresenta o resultado.
-
-Os perfis e dados sintéticos carregam localmente para tornar a demonstração autocontida. A seleção de perfil e a autorização simulada servem à validação funcional. A integração corporativa exige identidade resolvida no fluxo, controle de leitura e escrita no backend e revalidação da autorização a cada chamada.
+Abra o [protótipo de planos de ação](prototipo/prototipo_planos_acao_clima.html) no Chrome ou Edge. O HTML reúne uma tela de acesso por chave e uma lista de cartões expansíveis, com resumo por status, filtros, edição de status e rodapé fixo. As alterações usam dados sintéticos em memória. As chaves `T00123` e `T00456` simulam o acesso com e sem planos atribuídos, respectivamente.
 
 ## Canvas App
 
-O [código da tela](canvas/scrPlanos.pa.yaml) e as [fórmulas do app](canvas/App.pa.yaml) contêm a galeria, os dados de demonstração e o layout para telas estreitas e largas. A apresentação da conta usa `User()`. Os perfis simulados possuem e-mail, chave e matrícula para demonstrar a associação posterior. O Canvas mantém os status em memória durante a sessão. A versão web usa armazenamento no navegador.
+O [acesso](canvas/studio/scrEntrada.pa.yaml), a [tela de planos](canvas/studio/scrMeusPlanos.pa.yaml) e as [fórmulas do app](canvas/studio/App.pa.yaml) seguem a identidade visual Usiminas. As telas usam toda a largura até 720 unidades de layout ou em áreas de até 1.024 unidades de largura cuja altura seja pelo menos 1,5 vez a largura. Nas demais proporções, o formulário de acesso fica centralizado e a lista aproveita até 880 unidades de largura. O rascunho usa **Responsivo** em **Configurações → Tela → Layout do aplicativo** no Studio, para que o app receba as dimensões da janela. A navegação usa Fade. A abertura do cartão e o giro da seta compartilham o temporizador de 230 ms e a mesma curva de desaceleração.
 
-O rascunho está no ambiente Developer com o ID `a8650438-a0c4-4cb1-a575-ca3e8277668c`. Abra-o por **Aplicativos → Editar** no Power Apps. O MCP Canvas Authoring aplicou e sincronizou o layout revisado da tela “Meus planos de ação”. A compilação, o App Checker e o verificador de acessibilidade passaram. A confirmação visual na prévia e o salvamento da revisão são feitos no Studio.
+O cabeçalho identifica a conta com `User()`. A chave `T00123` mostra quatro planos de demonstração, incluindo dois com o mesmo nome e IDs distintos. A chave `T00456` mostra o estado sem planos. O acesso também pode ser testado com uma chave inválida. A associação entre chave e matrícula é simulada.
+
+Os cartões mostram título, área, prazo e status exibido. Os quatro indicadores do resumo filtram a lista e acompanham as alterações pendentes. A lista completa também inclui os demais status. No cartão aberto, os cinco status podem ser selecionados e a opção **Desfazer alteração** restaura o valor salvo. O rodapé exibe a contagem e permite salvar em lote ou descartar. Descartar e sair com pendências pedem confirmação. A gravação simulada verifica os valores após a atualização em memória. Ao entrar novamente, a base de demonstração é reiniciada. A justificativa obrigatória é uma interação do HTML. O Canvas segue a regra de atualização exclusiva de status do PRD.
+
+O app `a8650438-a0c4-4cb1-a575-ca3e8277668c` está no ambiente Developer `80976595-f35d-e3ad-bc68-8ee2007443e9`. O MCP Canvas Authoring aplicou e sincronizou as correções. O Power Apps Studio confirmou o salvamento do rascunho com a regra de layout que usa as dimensões de cada tela. A versão permanece sem publicação.
 
 ## Integração prevista
 
@@ -38,19 +28,16 @@ O arquivo anonimizado citado no PRD não estava disponível na pasta do projeto.
 
 ## Verificação desta etapa
 
-Execute a partir da raiz do workspace, com Node.js 24 ou posterior:
+O Canvas passou na compilação pelo MCP, no App Checker e na verificação de acessibilidade. O novo HTML passou em Chrome headless para acesso inválido, perfil sem planos, filtro, justificativa, gravação e descarte, com verificação de rolagem horizontal em 360, 390 e 1280 px. Os roteiros existentes em `testes/` referenciam arquivos do protótipo anterior. Os nove testes de regras passaram em uma cópia temporária da revisão anterior que incluía a base de dados desses testes.
 
-```powershell
-node --test AppPesquisaClima/testes/regras.test.cjs
-node AppPesquisaClima/testes/navegador.cjs
-```
-
-Os nove testes locais passaram. Eles cobrem autorização, IDs com nomes repetidos, alterações em lote, valores e campos inválidos, conflitos, repetição, alterações exclusivas em U e falhas de confirmação. Os testes de Office Scripts usam um Excel simulado em memória. O teste em Chrome headless passou para busca, filtro, troca de perfis, descarte, salvamento em lote, recarga e ausência de rolagem horizontal em 360, 390 e 1280 px. Para outro executável Chromium, configure `CHROME_PATH`. A sintaxe do YAML e a presença das fórmulas de inicialização e salvamento foram verificadas localmente.
-
-A integração ainda precisa dos testes do PRD em cópia do Excel e no ambiente de desenvolvimento. Acessibilidade no Canvas, permissões, autenticação com contas reais, concorrência da integração, latência e refresh do BI dependem dessa homologação.
+A prévia do Canvas em formato de celular foi conferida na tela de acesso e na lista com o cartão fechado e aberto. O perfil com planos exibiu os quatro registros e os cinco status ficaram disponíveis no cartão aberto. Após salvar o modo responsivo, uma nova abertura no simulador confirmou que o acesso ocupava a largura útil no iPhone SE e ficava centralizado no iPad de 10,2 polegadas. No iPad, o formulário ainda ficou estreito em relação à área disponível. A integração ainda precisa dos testes do PRD em cópia do Excel e no ambiente de desenvolvimento, incluindo permissões, autenticação com contas reais, concorrência, latência e refresh do BI.
 
 ## Histórico
 
 - 18/12/2026 — Retomada da implementação. Protótipo web funcional, tela Canvas em YAML, Office Scripts, especificação de fluxos e testes locais do protótipo e dos scripts. Sessão Developer iniciada pelo MCP Canvas Authoring.
 - 18/12/2026 — Tela Canvas aplicada à sessão Developer. Fórmulas nomeadas passaram a fornecer as opções de status, os perfis e a projeção autorizada. O salvamento em lote atualiza o estado simulado em uma operação, e a galeria recebeu uma parada de tabulação.
 - 18/12/2026 — Layout Canvas revisado após análise da `print1.png`. Cabeçalho na paleta Usiminas, filtros empilhados em telas estreitas, cartões com status, estados vazios e rodapé fixo. O seletor mostra o nome e o papel dos perfis, e dados e cores de demonstração são disponibilizados por fórmulas nomeadas.
+- 21/12/2026 — Acesso e tela de planos alinhados ao novo protótipo. Resumo filtrável por status, cartões com área, prazo e mudanças pendentes, ações de desfazer e descartar e confirmação antes de sair com pendências. Mantidos o Fade e a expansão de 230 ms, sincronizada com a seta do cartão.
+- 21/12/2026 — Corrigida a sobreposição que cobria a tela de acesso e ajustada a lista para mostrar o status atual nos cartões fechados. As opções de edição aparecem apenas no cartão aberto.
+- 21/12/2026 — A regra de layout passou a considerar a proporção em retrato, evitando que celulares altos sejam exibidos com o formulário reduzido ao centro. A lista passou a aproveitar mais largura em telas amplas.
+- 21/12/2026 — O rascunho foi salvo com o layout do aplicativo em **Responsivo** nas configurações de tela do Studio.

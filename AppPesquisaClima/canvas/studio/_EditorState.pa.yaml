@@ -1,3 +1,4 @@
 EditorState:
   ScreensOrder:
-    - Meus planos de ação
+    - scrEntrada
+    - scrMeusPlanos

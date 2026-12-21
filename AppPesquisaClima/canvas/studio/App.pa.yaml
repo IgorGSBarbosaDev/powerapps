@@ -2,39 +2,36 @@ App:
   Properties:
     Formulas: |-
       =OpcoesStatus = ["Não iniciada", "Em andamento", "Realizada", "Atrasada", "Cancelada"];
-      FiltrosStatus = Ungroup(Table({opcoes: ["Todos os status", "Sem status"]}, {opcoes: OpcoesStatus}), opcoes);
-      PerfisDemo = Table(
-      {id: "ana", nome: "Ana Martins", papel: "Gestora", email: "ana@example.test", chave: "amartins", matricula: "00123", rotulo: "Ana Martins · Gestora"},
-      {id: "bruno", nome: "Bruno Costa", papel: "Gestor", email: "bruno@example.test", chave: "bcosta", matricula: "001234", rotulo: "Bruno Costa · Gestor"},
-      {id: "carla", nome: "Carla Lima", papel: "Embaixadora", email: "carla@example.test", chave: "clima", matricula: "00456", rotulo: "Carla Lima · Embaixadora"},
-      {id: "diego", nome: "Diego Alves", papel: "Gestor", email: "diego@example.test", chave: "dalves", matricula: "00789", rotulo: "Diego Alves · Gestor"},
-      {id: "sem-vinculo", nome: "Perfil sem vínculo", papel: "Demonstração", email: "sem-vinculo@example.test", chave: "", matricula: "", rotulo: "Perfil sem vínculo · Demonstração"}
-      );
       VerdeUsiminas = ColorValue("#257226");
+      VerdeProfundo = ColorValue("#1B4D1C");
       VerdeClaroUsiminas = ColorValue("#84BD00");
       CinzaUsiminas = ColorValue("#63666A");
-      TextoPrincipal = ColorValue("#15281B");
-      BordaSuave = ColorValue("#CAD5CB");
-      FundoTela = ColorValue("#F3F6F2");
-      ContaCorporativa = User();
-      PerfilAtivo = Coalesce(varPerfil, LookUp(PerfisDemo, Lower(email) = Lower(ContaCorporativa.Email)), First(PerfisDemo));
-      BaseInicial = Table(
-          {idAcao: "PA-000001", nomeAcao: "Melhorar a comunicação de turno", detalheAcao: "Padronizar a passagem de turno e testar um quadro com prioridades operacionais.", macroArea: "Operações", categoria: "Comunicação", publico: "BC", dataInicio: "2026-08-17", dataFim: "2026-12-18", status: "Em andamento", responsavel: "00123", autorizados: " 00456;00456 "},
-          {idAcao: "PA-000002", nomeAcao: "Revisar a trilha de integração", detalheAcao: "Atualizar o roteiro de boas-vindas e acompanhar a experiência das novas equipes.", macroArea: "Operações", categoria: "Desenvolvimento", publico: "BC", dataInicio: "2026-09-01", dataFim: "2026-12-22", status: "Não iniciada", responsavel: "00123", autorizados: ""},
-          {idAcao: "PA-000003", nomeAcao: "Melhorar a comunicação de turno", detalheAcao: "Revisar os pontos de contato com a equipe de manutenção e validar a nova rotina.", macroArea: "Manutenção", categoria: "Comunicação", publico: "BC", dataInicio: "2026-10-05", dataFim: "2026-12-15", status: "Atrasada", responsavel: "00123", autorizados: ""},
-          {idAcao: "PA-000004", nomeAcao: "Criar um canal de escuta", detalheAcao: "Organizar rodas de conversa e consolidar temas recorrentes para acompanhamento.", macroArea: "Operações", categoria: "Escuta", publico: "WC", dataInicio: "2026-09-15", dataFim: "2026-12-21", status: "", responsavel: "", autorizados: "00456"},
-          {idAcao: "PA-000005", nomeAcao: "Revisar a rotina de feedback", detalheAcao: "Aplicar uma rotina quinzenal de feedback e colher retorno sobre a mudança.", macroArea: "Administrativo", categoria: "Liderança", publico: "WC", dataInicio: "2026-08-10", dataFim: "2026-11-30", status: "Realizada", responsavel: "001234", autorizados: ""},
-          {idAcao: "PA-000006", nomeAcao: "Atualizar materiais de apoio", detalheAcao: "Conferir materiais e alinhar a disponibilização nos canais internos.", macroArea: "Operações", categoria: "Desenvolvimento", publico: "BC", dataInicio: "2026-09-21", dataFim: "2026-12-10", status: "Cancelada", responsavel: "", autorizados: "001234"},
-          {idAcao: "PA-000007", nomeAcao: "Revisar indicadores de acompanhamento", detalheAcao: "Conferir indicadores antes de definir uma pessoa responsável.", macroArea: "Operações", categoria: "Gestão", publico: "BC", dataInicio: "", dataFim: "", status: "Não iniciada", responsavel: "", autorizados: ""},
-          {idAcao: "PA-000008", nomeAcao: "Organizar o calendário de desenvolvimento", detalheAcao: "Consolidar as agendas das equipes e validar as datas com as lideranças.", macroArea: "Operações", categoria: "Desenvolvimento", publico: "WC", dataInicio: "2026-11-01", dataFim: "2026-12-28", status: "Realizada", responsavel: "00123", autorizados: ""}
+      TextoPrincipal = ColorValue("#1F2321");
+      BordaSuave = ColorValue("#DCDEDB");
+      FundoTela = ColorValue("#F3F4F2");
+      FundoSelecao = ColorValue("#EEF5E6");
+      FundoPainelStatus = ColorValue("#FAFBF9");
+      CorErro = ColorValue("#A12D23");
+      FundoPendencia = ColorValue("#FFF3D6");
+      CorPendencia = ColorValue("#754C00");
+      PaletaStatus = Table(
+          {nome: "Não iniciada", faixa: ColorValue("#8A8D90"), tinta: ColorValue("#55595D"), fundo: ColorValue("#EEEFEF")},
+          {nome: "Em andamento", faixa: ColorValue("#1F6FB2"), tinta: ColorValue("#185786"), fundo: ColorValue("#E6F0F8")},
+          {nome: "Realizada", faixa: VerdeUsiminas, tinta: VerdeUsiminas, fundo: ColorValue("#E7F2E2")},
+          {nome: "Atrasada", faixa: ColorValue("#C0392B"), tinta: CorErro, fundo: ColorValue("#FBE9E7")},
+          {nome: "Cancelada", faixa: ColorValue("#4A4D50"), tinta: ColorValue("#4A4D50"), fundo: ColorValue("#E9E9EA")}
       );
-      BaseDemo = If(IsEmpty(varBaseDemo), BaseInicial, varBaseDemo);
-      AcoesAutorizadas = ShowColumns(
-        Filter(BaseDemo As acao,
-        !IsBlank(PerfilAtivo.matricula) && !IsBlank(acao.idAcao) &&
-        CountIf(BaseDemo, idAcao = acao.idAcao) = 1 &&
-        (acao.responsavel = PerfilAtivo.matricula ||
-        CountIf(Split(acao.autorizados, ";"), TrimEnds(Value) = PerfilAtivo.matricula) > 0)),
-        idAcao, nomeAcao, detalheAcao, macroArea, categoria, publico, dataInicio, dataFim, status
-        );
+      ContaCorporativa = User();
+      AcoesAutorizadas = AddColumns(
+          Filter(varBaseDemo, !IsBlank(varMatricula) && responsavel = varMatricula) As plano,
+          statusExibido, Coalesce(LookUp(colPendentes, idAcao = plano.idAcao, novoStatus), plano.status, "Sem status"),
+          alterado, !IsBlank(LookUp(colPendentes, idAcao = plano.idAcao, idAcao))
+      );
+      AcoesFiltradas = Filter(AcoesAutorizadas, IsBlank(varFiltroStatus) || statusExibido = varFiltroStatus);
+      LayoutEstreitoEntrada = With({largura: scrEntrada.Width, altura: scrEntrada.Height}, largura <= 720 || (largura <= 1024 && altura >= 1.5 * largura));
+      LayoutEstreitoPlanos = With({largura: scrMeusPlanos.Width, altura: scrMeusPlanos.Height}, largura <= 720 || (largura <= 1024 && altura >= 1.5 * largura));
+      EscalaEntrada = If(LayoutEstreitoEntrada, Max(1, Min(1.5, scrEntrada.Width / 430)), 1);
+      EscalaPlanos = If(LayoutEstreitoPlanos, Max(1, Min(1.5, scrMeusPlanos.Width / 430)), 1);
+      ProgressoDetalhe = If(varAnimandoPlano, 1 - Power(1 - Min(1, tmrExpansaoPlano.Value / tmrExpansaoPlano.Duration), 3), 1);
+    StartScreen: =scrEntrada
     Theme: =PowerAppsTheme

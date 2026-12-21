@@ -1,0 +1,1102 @@
+Screens:
+  scrMeusPlanos:
+    Properties:
+      Fill: =If(LayoutEstreitoPlanos, FundoTela, ColorValue("#D9DCD8"))
+      OnVisible: =Set(varAcaoAberta, Blank()); Set(varAnimandoPlano, false); Set(varFiltroStatus, Blank()); Set(varConfirmacao, Blank())
+    Children:
+      - fundoTelaPlanos:
+          Control: Rectangle
+          Properties:
+            Fill: =FundoTela
+            Height: =Parent.Height
+            Width: =If(LayoutEstreitoPlanos, Parent.Width, Min(880, Parent.Width - 32))
+            X: =(Parent.Width - Self.Width) / 2
+      - lblTituloMeusPlanos:
+          Control: Label
+          Properties:
+            Color: =Color.White
+            Fill: =VerdeUsiminas
+            Font: =Font.'Segoe UI'
+            FontWeight: =FontWeight.Bold
+            Height: =116 * EscalaPlanos
+            PaddingBottom: =0
+            PaddingLeft: =20 * EscalaPlanos
+            PaddingRight: =0
+            PaddingTop: =47 * EscalaPlanos
+            Role: =TextRole.Heading1
+            Size: =18 * EscalaPlanos
+            Text: ="Meus planos de ação"
+            VerticalAlign: =VerticalAlign.Top
+            Width: =fundoTelaPlanos.Width
+            X: =fundoTelaPlanos.X
+            Y: =fundoTelaPlanos.Y
+      - marcaVerdePlanosLista:
+          Control: Rectangle
+          Properties:
+            Fill: =VerdeClaroUsiminas
+            Height: =10 * EscalaPlanos
+            Width: =10 * EscalaPlanos
+            X: =fundoTelaPlanos.X + 20 * EscalaPlanos
+            Y: =fundoTelaPlanos.Y + 24 * EscalaPlanos
+      - lblMarcaPlanosLista:
+          Control: Label
+          Properties:
+            Color: =Color.White
+            Font: =Font.'Segoe UI'
+            FontWeight: =FontWeight.Bold
+            Height: =20 * EscalaPlanos
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingRight: =0
+            PaddingTop: =0
+            Size: =9 * EscalaPlanos
+            Text: ="USIMINAS"
+            Width: =100 * EscalaPlanos
+            X: =marcaVerdePlanosLista.X + 18 * EscalaPlanos
+            Y: =marcaVerdePlanosLista.Y - 5 * EscalaPlanos
+      - lblUsuarioPlanosLista:
+          Control: Label
+          Properties:
+            Color: =Color.White
+            Font: =Font.'Segoe UI'
+            Height: =25 * EscalaPlanos
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingRight: =0
+            PaddingTop: =0
+            Size: =10 * EscalaPlanos
+            Text: =Coalesce(ContaCorporativa.FullName, "Conta corporativa")
+            Width: =fundoTelaPlanos.Width - 40 * EscalaPlanos
+            X: =fundoTelaPlanos.X + 20 * EscalaPlanos
+            Y: =fundoTelaPlanos.Y + 80 * EscalaPlanos
+      - btnSairPlanosLista:
+          Control: Classic/Button
+          Properties:
+            BorderColor: =Color.White
+            BorderThickness: =1
+            Color: =Color.White
+            DisabledBorderColor: =BordaSuave
+            DisabledColor: =Color.White
+            DisabledFill: =Color.Transparent
+            DisplayMode: =If(IsBlank(varConfirmacao), DisplayMode.Edit, DisplayMode.Disabled)
+            Fill: =Color.Transparent
+            FocusedBorderColor: =TextoPrincipal
+            FocusedBorderThickness: =2
+            Font: =Font.'Segoe UI'
+            Height: =32 * EscalaPlanos
+            HoverColor: =Color.White
+            HoverFill: =RGBA(255, 255, 255, 0.15)
+            OnSelect: |-
+              =If(
+                  IsEmpty(colPendentes),
+                  Set(varMatricula, Blank());
+                  Navigate(scrEntrada, ScreenTransition.Fade),
+                  Set(varConfirmacao, "sair");
+                  SetFocus(btnCancelarConfirmacaoLista)
+              )
+            PressedColor: =Color.White
+            PressedFill: =VerdeProfundo
+            RadiusBottomLeft: =4 * EscalaPlanos
+            RadiusBottomRight: =4 * EscalaPlanos
+            RadiusTopLeft: =4 * EscalaPlanos
+            RadiusTopRight: =4 * EscalaPlanos
+            Size: =11 * EscalaPlanos
+            Text: ="Sair"
+            Width: =59 * EscalaPlanos
+            X: =fundoTelaPlanos.X + fundoTelaPlanos.Width - Self.Width - 20 * EscalaPlanos
+            Y: =fundoTelaPlanos.Y + 15 * EscalaPlanos
+      - btnResumo1Lista:
+          Control: Classic/Button
+          Properties:
+            BorderColor: =If(varFiltroStatus = "Não iniciada", VerdeUsiminas, BordaSuave)
+            BorderThickness: =1
+            Color: =TextoPrincipal
+            DisabledBorderColor: =BordaSuave
+            DisabledColor: =CinzaUsiminas
+            DisabledFill: =ColorValue("#E4E6E3")
+            DisplayMode: =If(IsBlank(varConfirmacao), DisplayMode.Edit, DisplayMode.Disabled)
+            Fill: =If(varFiltroStatus = "Não iniciada", FundoSelecao, Color.White)
+            FocusedBorderColor: =TextoPrincipal
+            FocusedBorderThickness: =2
+            Font: =Font.'Segoe UI'
+            Height: =58 * EscalaPlanos
+            HoverColor: =TextoPrincipal
+            HoverFill: =FundoSelecao
+            OnSelect: =Set(varFiltroStatus, If(varFiltroStatus = "Não iniciada", Blank(), "Não iniciada"))
+            PaddingBottom: =3 * EscalaPlanos
+            PaddingLeft: =1 * EscalaPlanos
+            PaddingRight: =1 * EscalaPlanos
+            PressedColor: =VerdeProfundo
+            PressedFill: =FundoSelecao
+            RadiusBottomLeft: =4 * EscalaPlanos
+            RadiusBottomRight: =4 * EscalaPlanos
+            RadiusTopLeft: =4 * EscalaPlanos
+            RadiusTopRight: =4 * EscalaPlanos
+            Size: =9 * EscalaPlanos
+            Text: =CountIf(AcoesAutorizadas, statusExibido = "Não iniciada") & Char(10) & "Não inic." & If(varFiltroStatus = "Não iniciada", " ✓")
+            Tooltip: |-
+              ="Não iniciada" & ": " & CountIf(AcoesAutorizadas, statusExibido = "Não iniciada") & If(varFiltroStatus = "Não iniciada", " · filtro ativo", " · filtrar")
+            Visible: =!IsEmpty(AcoesAutorizadas)
+            Width: =(fundoTelaPlanos.Width - 32 * EscalaPlanos - 18 * EscalaPlanos) / 4
+            X: =fundoTelaPlanos.X + 16 * EscalaPlanos + 0 * (Self.Width + 6 * EscalaPlanos)
+            Y: =lblTituloMeusPlanos.Y + lblTituloMeusPlanos.Height + 12 * EscalaPlanos
+      - faixaResumo1Lista:
+          Control: Rectangle
+          Properties:
+            Fill: =LookUp(PaletaStatus, nome = "Não iniciada", faixa)
+            Height: =3 * EscalaPlanos
+            Visible: =btnResumo1Lista.Visible
+            Width: =Max(0, btnResumo1Lista.Width - 4 * EscalaPlanos)
+            X: =btnResumo1Lista.X + 2 * EscalaPlanos
+            Y: =btnResumo1Lista.Y + 1 * EscalaPlanos
+      - btnFiltroEmAndamentoLista:
+          Control: Classic/Button
+          Properties:
+            BorderColor: =If(varFiltroStatus = "Em andamento", VerdeUsiminas, BordaSuave)
+            BorderThickness: =1
+            Color: =TextoPrincipal
+            DisabledBorderColor: =BordaSuave
+            DisabledColor: =CinzaUsiminas
+            DisabledFill: =ColorValue("#E4E6E3")
+            DisplayMode: =If(IsBlank(varConfirmacao), DisplayMode.Edit, DisplayMode.Disabled)
+            Fill: =If(varFiltroStatus = "Em andamento", FundoSelecao, Color.White)
+            FocusedBorderColor: =TextoPrincipal
+            FocusedBorderThickness: =2
+            Font: =Font.'Segoe UI'
+            Height: =58 * EscalaPlanos
+            HoverColor: =TextoPrincipal
+            HoverFill: =FundoSelecao
+            OnSelect: =Set(varFiltroStatus, If(varFiltroStatus = "Em andamento", Blank(), "Em andamento"))
+            PaddingBottom: =3 * EscalaPlanos
+            PaddingLeft: =1 * EscalaPlanos
+            PaddingRight: =1 * EscalaPlanos
+            PressedColor: =VerdeProfundo
+            PressedFill: =FundoSelecao
+            RadiusBottomLeft: =4 * EscalaPlanos
+            RadiusBottomRight: =4 * EscalaPlanos
+            RadiusTopLeft: =4 * EscalaPlanos
+            RadiusTopRight: =4 * EscalaPlanos
+            Size: =9 * EscalaPlanos
+            Text: =CountIf(AcoesAutorizadas, statusExibido = "Em andamento") & Char(10) & "Andamento" & If(varFiltroStatus = "Em andamento", " ✓")
+            Tooltip: |-
+              ="Em andamento" & ": " & CountIf(AcoesAutorizadas, statusExibido = "Em andamento") & If(varFiltroStatus = "Em andamento", " · filtro ativo", " · filtrar")
+            Visible: =!IsEmpty(AcoesAutorizadas)
+            Width: =(fundoTelaPlanos.Width - 32 * EscalaPlanos - 18 * EscalaPlanos) / 4
+            X: =fundoTelaPlanos.X + 16 * EscalaPlanos + 1 * (Self.Width + 6 * EscalaPlanos)
+            Y: =lblTituloMeusPlanos.Y + lblTituloMeusPlanos.Height + 12 * EscalaPlanos
+      - faixaResumo2Lista:
+          Control: Rectangle
+          Properties:
+            Fill: =LookUp(PaletaStatus, nome = "Em andamento", faixa)
+            Height: =3 * EscalaPlanos
+            Visible: =btnFiltroEmAndamentoLista.Visible
+            Width: =Max(0, btnFiltroEmAndamentoLista.Width - 4 * EscalaPlanos)
+            X: =btnFiltroEmAndamentoLista.X + 2 * EscalaPlanos
+            Y: =btnFiltroEmAndamentoLista.Y + 1 * EscalaPlanos
+      - btnResumo3Lista:
+          Control: Classic/Button
+          Properties:
+            BorderColor: =If(varFiltroStatus = "Atrasada", VerdeUsiminas, BordaSuave)
+            BorderThickness: =1
+            Color: =TextoPrincipal
+            DisabledBorderColor: =BordaSuave
+            DisabledColor: =CinzaUsiminas
+            DisabledFill: =ColorValue("#E4E6E3")
+            DisplayMode: =If(IsBlank(varConfirmacao), DisplayMode.Edit, DisplayMode.Disabled)
+            Fill: =If(varFiltroStatus = "Atrasada", FundoSelecao, Color.White)
+            FocusedBorderColor: =TextoPrincipal
+            FocusedBorderThickness: =2
+            Font: =Font.'Segoe UI'
+            Height: =58 * EscalaPlanos
+            HoverColor: =TextoPrincipal
+            HoverFill: =FundoSelecao
+            OnSelect: =Set(varFiltroStatus, If(varFiltroStatus = "Atrasada", Blank(), "Atrasada"))
+            PaddingBottom: =3 * EscalaPlanos
+            PaddingLeft: =1 * EscalaPlanos
+            PaddingRight: =1 * EscalaPlanos
+            PressedColor: =VerdeProfundo
+            PressedFill: =FundoSelecao
+            RadiusBottomLeft: =4 * EscalaPlanos
+            RadiusBottomRight: =4 * EscalaPlanos
+            RadiusTopLeft: =4 * EscalaPlanos
+            RadiusTopRight: =4 * EscalaPlanos
+            Size: =9 * EscalaPlanos
+            Text: =CountIf(AcoesAutorizadas, statusExibido = "Atrasada") & Char(10) & "Atrasada" & If(varFiltroStatus = "Atrasada", " ✓")
+            Tooltip: |-
+              ="Atrasada" & ": " & CountIf(AcoesAutorizadas, statusExibido = "Atrasada") & If(varFiltroStatus = "Atrasada", " · filtro ativo", " · filtrar")
+            Visible: =!IsEmpty(AcoesAutorizadas)
+            Width: =(fundoTelaPlanos.Width - 32 * EscalaPlanos - 18 * EscalaPlanos) / 4
+            X: =fundoTelaPlanos.X + 16 * EscalaPlanos + 2 * (Self.Width + 6 * EscalaPlanos)
+            Y: =lblTituloMeusPlanos.Y + lblTituloMeusPlanos.Height + 12 * EscalaPlanos
+      - faixaResumo3Lista:
+          Control: Rectangle
+          Properties:
+            Fill: =LookUp(PaletaStatus, nome = "Atrasada", faixa)
+            Height: =3 * EscalaPlanos
+            Visible: =btnResumo3Lista.Visible
+            Width: =Max(0, btnResumo3Lista.Width - 4 * EscalaPlanos)
+            X: =btnResumo3Lista.X + 2 * EscalaPlanos
+            Y: =btnResumo3Lista.Y + 1 * EscalaPlanos
+      - btnFiltroRealizadasLista:
+          Control: Classic/Button
+          Properties:
+            BorderColor: =If(varFiltroStatus = "Realizada", VerdeUsiminas, BordaSuave)
+            BorderThickness: =1
+            Color: =TextoPrincipal
+            DisabledBorderColor: =BordaSuave
+            DisabledColor: =CinzaUsiminas
+            DisabledFill: =ColorValue("#E4E6E3")
+            DisplayMode: =If(IsBlank(varConfirmacao), DisplayMode.Edit, DisplayMode.Disabled)
+            Fill: =If(varFiltroStatus = "Realizada", FundoSelecao, Color.White)
+            FocusedBorderColor: =TextoPrincipal
+            FocusedBorderThickness: =2
+            Font: =Font.'Segoe UI'
+            Height: =58 * EscalaPlanos
+            HoverColor: =TextoPrincipal
+            HoverFill: =FundoSelecao
+            OnSelect: =Set(varFiltroStatus, If(varFiltroStatus = "Realizada", Blank(), "Realizada"))
+            PaddingBottom: =3 * EscalaPlanos
+            PaddingLeft: =1 * EscalaPlanos
+            PaddingRight: =1 * EscalaPlanos
+            PressedColor: =VerdeProfundo
+            PressedFill: =FundoSelecao
+            RadiusBottomLeft: =4 * EscalaPlanos
+            RadiusBottomRight: =4 * EscalaPlanos
+            RadiusTopLeft: =4 * EscalaPlanos
+            RadiusTopRight: =4 * EscalaPlanos
+            Size: =9 * EscalaPlanos
+            Text: =CountIf(AcoesAutorizadas, statusExibido = "Realizada") & Char(10) & "Realizada" & If(varFiltroStatus = "Realizada", " ✓")
+            Tooltip: |-
+              ="Realizada" & ": " & CountIf(AcoesAutorizadas, statusExibido = "Realizada") & If(varFiltroStatus = "Realizada", " · filtro ativo", " · filtrar")
+            Visible: =!IsEmpty(AcoesAutorizadas)
+            Width: =(fundoTelaPlanos.Width - 32 * EscalaPlanos - 18 * EscalaPlanos) / 4
+            X: =fundoTelaPlanos.X + 16 * EscalaPlanos + 3 * (Self.Width + 6 * EscalaPlanos)
+            Y: =lblTituloMeusPlanos.Y + lblTituloMeusPlanos.Height + 12 * EscalaPlanos
+      - faixaResumo4Lista:
+          Control: Rectangle
+          Properties:
+            Fill: =LookUp(PaletaStatus, nome = "Realizada", faixa)
+            Height: =3 * EscalaPlanos
+            Visible: =btnFiltroRealizadasLista.Visible
+            Width: =Max(0, btnFiltroRealizadasLista.Width - 4 * EscalaPlanos)
+            X: =btnFiltroRealizadasLista.X + 2 * EscalaPlanos
+            Y: =btnFiltroRealizadasLista.Y + 1 * EscalaPlanos
+      - lblInstrucaoPlanosLista:
+          Control: Label
+          Properties:
+            Color: =CinzaUsiminas
+            Font: =Font.'Segoe UI'
+            Height: =36 * EscalaPlanos
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingRight: =0
+            PaddingTop: =0
+            Size: =9 * EscalaPlanos
+            Text: |-
+              =With({total: CountRows(AcoesAutorizadas), filtrados: CountRows(AcoesFiltradas)}, If(IsBlank(varFiltroStatus), total & If(total = 1, " plano", " planos") & " · toque para alterar", filtrados & " de " & total & " planos · " & varFiltroStatus))
+            Visible: =!IsEmpty(AcoesAutorizadas)
+            Width: =Max(0, fundoTelaPlanos.Width - 32 * EscalaPlanos - If(btnLimparFiltroLista.Visible, btnLimparFiltroLista.Width + 6 * EscalaPlanos, 0))
+            X: =fundoTelaPlanos.X + 16 * EscalaPlanos
+            Y: =btnResumo1Lista.Y + btnResumo1Lista.Height + 4 * EscalaPlanos
+      - btnLimparFiltroLista:
+          Control: Classic/Button
+          Properties:
+            Align: =Align.Right
+            BorderColor: =VerdeUsiminas
+            BorderThickness: =0
+            Color: =VerdeUsiminas
+            DisabledBorderColor: =BordaSuave
+            DisabledColor: =CinzaUsiminas
+            DisabledFill: =Color.Transparent
+            DisplayMode: =If(IsBlank(varConfirmacao), DisplayMode.Edit, DisplayMode.Disabled)
+            Fill: =Color.Transparent
+            FocusedBorderColor: =TextoPrincipal
+            FocusedBorderThickness: =2
+            Font: =Font.'Segoe UI'
+            Height: =36 * EscalaPlanos
+            HoverColor: =VerdeProfundo
+            HoverFill: =FundoSelecao
+            OnSelect: =Set(varFiltroStatus, Blank())
+            PaddingLeft: =0
+            PressedColor: =VerdeProfundo
+            PressedFill: =FundoSelecao
+            RadiusBottomLeft: =4 * EscalaPlanos
+            RadiusBottomRight: =4 * EscalaPlanos
+            RadiusTopLeft: =4 * EscalaPlanos
+            RadiusTopRight: =4 * EscalaPlanos
+            Size: =10 * EscalaPlanos
+            Text: ="Limpar filtro"
+            Visible: =!IsBlank(varFiltroStatus) && !IsEmpty(AcoesAutorizadas)
+            Width: =82 * EscalaPlanos
+            X: =fundoTelaPlanos.X + fundoTelaPlanos.Width - Self.Width - 16 * EscalaPlanos
+            Y: =lblInstrucaoPlanosLista.Y
+      - tmrExpansaoPlano:
+          Control: Timer
+          Properties:
+            Duration: =230
+            OnTimerEnd: =Set(varAnimandoPlano, false)
+            Start: =varAnimandoPlano
+            TabIndex: =-1
+            Visible: =false
+      - galPlanosAcao:
+          Control: Gallery
+          Variant: VariableHeight
+          Properties:
+            AccessibleLabel: ="Planos de ação atribuídos"
+            DelayItemLoading: =false
+            Height: =Max(0, fundoRodapeLista.Y - Self.Y - 5 * EscalaPlanos)
+            ItemAccessibleLabel: =ThisItem.nomeAcao & " · " & ThisItem.statusExibido & If(ThisItem.alterado, " · não salvo")
+            Items: =AcoesFiltradas
+            TabIndex: =If(IsBlank(varConfirmacao), 0, -1)
+            TemplateFill: =Color.White
+            TemplatePadding: =7 * EscalaPlanos
+            TemplateSize: =106 * EscalaPlanos
+            Width: =fundoTelaPlanos.Width - 32 * EscalaPlanos
+            X: =fundoTelaPlanos.X + 16 * EscalaPlanos
+            Y: =If(IsEmpty(AcoesAutorizadas), lblTituloMeusPlanos.Y + lblTituloMeusPlanos.Height + 12 * EscalaPlanos, lblInstrucaoPlanosLista.Y + lblInstrucaoPlanosLista.Height + 2 * EscalaPlanos)
+          Children:
+            - faixaStatusPlanoLista:
+                Control: Rectangle
+                Properties:
+                  Fill: =Coalesce(LookUp(PaletaStatus, nome = ThisItem.statusExibido, faixa), CinzaUsiminas)
+                  Height: =(102 + If(varAcaoAberta = ThisItem.idAcao, If(ThisItem.alterado, 312, 272) * ProgressoDetalhe, 0)) * EscalaPlanos
+                  Width: =4 * EscalaPlanos
+                  X: =1 * EscalaPlanos
+                  Y: =3 * EscalaPlanos
+            - lblContextoPlanoLista:
+                Control: Label
+                Properties:
+                  Color: =CinzaUsiminas
+                  Font: =Font.'Segoe UI'
+                  Height: =22 * EscalaPlanos
+                  PaddingBottom: =0
+                  PaddingLeft: =0
+                  PaddingRight: =0
+                  PaddingTop: =0
+                  Size: =9 * EscalaPlanos
+                  Text: =If(IsBlank(ThisItem.prazo), ThisItem.area, ThisItem.area & " · Prazo " & ThisItem.prazo)
+                  Width: =galPlanosAcao.TemplateWidth - 64 * EscalaPlanos
+                  X: =17 * EscalaPlanos
+                  Y: =46 * EscalaPlanos
+            - lblSituacaoPlanoLista:
+                Control: Label
+                Properties:
+                  Align: =Align.Center
+                  Color: =Coalesce(LookUp(PaletaStatus, nome = ThisItem.statusExibido, tinta), CinzaUsiminas)
+                  Fill: =Coalesce(LookUp(PaletaStatus, nome = ThisItem.statusExibido, fundo), ColorValue("#EEEFEF"))
+                  Font: =Font.'Segoe UI'
+                  FontWeight: =FontWeight.Semibold
+                  Height: =25 * EscalaPlanos
+                  PaddingBottom: =0
+                  PaddingLeft: =0
+                  PaddingRight: =0
+                  PaddingTop: =0
+                  Size: =9 * EscalaPlanos
+                  Text: =ThisItem.statusExibido
+                  Width: =117 * EscalaPlanos
+                  X: =17 * EscalaPlanos
+                  Y: =70 * EscalaPlanos
+            - lblNaoSalvoLista:
+                Control: Label
+                Properties:
+                  Align: =Align.Center
+                  Color: =CorPendencia
+                  Fill: =FundoPendencia
+                  Font: =Font.'Segoe UI'
+                  FontWeight: =FontWeight.Semibold
+                  Height: =25 * EscalaPlanos
+                  PaddingBottom: =0
+                  PaddingLeft: =0
+                  PaddingRight: =0
+                  PaddingTop: =0
+                  Size: =9 * EscalaPlanos
+                  Text: ="Não salvo"
+                  Visible: =ThisItem.alterado
+                  Width: =70 * EscalaPlanos
+                  X: =141 * EscalaPlanos
+                  Y: =70 * EscalaPlanos
+            - lblAlternarPlanoLista:
+                Control: Classic/Icon
+                Properties:
+                  Color: =VerdeUsiminas
+                  Height: =18 * EscalaPlanos
+                  Icon: =Icon.ChevronDown
+                  Rotation: =If(varAcaoAberta = ThisItem.idAcao, 180 * ProgressoDetalhe, 0)
+                  Width: =18 * EscalaPlanos
+                  X: =galPlanosAcao.TemplateWidth - 34 * EscalaPlanos
+                  Y: =43 * EscalaPlanos
+            - btnTituloPlanoLista:
+                Control: Classic/Button
+                Properties:
+                  Align: =Align.Left
+                  BorderColor: =BordaSuave
+                  BorderThickness: =0
+                  Color: =TextoPrincipal
+                  DisabledBorderColor: =BordaSuave
+                  DisabledColor: =TextoPrincipal
+                  DisabledFill: =Color.Transparent
+                  DisplayMode: =If(IsBlank(varConfirmacao), DisplayMode.Edit, DisplayMode.Disabled)
+                  Fill: =Color.Transparent
+                  FocusedBorderColor: =TextoPrincipal
+                  FocusedBorderThickness: =2
+                  Font: =Font.'Segoe UI'
+                  Height: =106 * EscalaPlanos - 1 * EscalaPlanos
+                  HoverColor: =TextoPrincipal
+                  HoverFill: =RGBA(37, 114, 38, 0.06)
+                  OnSelect: |-
+                    =If(
+                        varAcaoAberta = ThisItem.idAcao,
+                        Set(varAnimandoPlano, false);
+                        Set(varAcaoAberta, Blank()),
+                        Set(varAnimandoPlano, false);
+                        Reset(tmrExpansaoPlano);
+                        Set(varAcaoAberta, ThisItem.idAcao);
+                        Set(varAnimandoPlano, true)
+                    )
+                  PaddingBottom: =61 * EscalaPlanos
+                  PaddingLeft: =16 * EscalaPlanos
+                  PaddingRight: =50 * EscalaPlanos
+                  PaddingTop: =8 * EscalaPlanos
+                  PressedColor: =TextoPrincipal
+                  PressedFill: =RGBA(37, 114, 38, 0.10)
+                  RadiusBottomLeft: =6 * EscalaPlanos
+                  RadiusBottomRight: =6 * EscalaPlanos
+                  RadiusTopLeft: =6 * EscalaPlanos
+                  RadiusTopRight: =6 * EscalaPlanos
+                  Size: =11 * EscalaPlanos
+                  Text: =ThisItem.nomeAcao
+                  Tooltip: =If(varAcaoAberta = ThisItem.idAcao, "Recolher ", "Alterar status de ") & ThisItem.nomeAcao & If(!IsBlank(ThisItem.area), " · " & ThisItem.area) & " · " & ThisItem.statusExibido
+                  VerticalAlign: =VerticalAlign.Top
+                  Width: =galPlanosAcao.TemplateWidth - 2 * EscalaPlanos
+                  X: =1 * EscalaPlanos
+                  Y: =1 * EscalaPlanos
+            - fundoOpcoesPlanoLista:
+                Control: Rectangle
+                Properties:
+                  Fill: =FundoPainelStatus
+                  Height: =If(varAcaoAberta = ThisItem.idAcao, (If(ThisItem.alterado, 312, 272) * ProgressoDetalhe) * EscalaPlanos, 0)
+                  Visible: =varAcaoAberta = ThisItem.idAcao
+                  Width: =galPlanosAcao.TemplateWidth - 7 * EscalaPlanos
+                  X: =6 * EscalaPlanos
+                  Y: =106 * EscalaPlanos
+            - lblEditarStatusLista:
+                Control: Label
+                Properties:
+                  Color: =TextoPrincipal
+                  Font: =Font.'Segoe UI'
+                  FontWeight: =FontWeight.Semibold
+                  Height: =28 * EscalaPlanos
+                  PaddingBottom: =0
+                  PaddingLeft: =0
+                  PaddingRight: =0
+                  PaddingTop: =0
+                  Size: =10 * EscalaPlanos
+                  Text: ="Alterar status"
+                  Visible: =varAcaoAberta = ThisItem.idAcao && If(ThisItem.alterado, 312, 272) * ProgressoDetalhe >= 35
+                  Width: =112 * EscalaPlanos
+                  X: =17 * EscalaPlanos
+                  Y: =113 * EscalaPlanos
+            - lblStatusSalvoLista:
+                Control: Label
+                Properties:
+                  Align: =Align.Right
+                  Color: =CinzaUsiminas
+                  Font: =Font.'Segoe UI'
+                  Height: =28 * EscalaPlanos
+                  PaddingBottom: =0
+                  PaddingLeft: =0
+                  PaddingRight: =0
+                  PaddingTop: =0
+                  Size: =9 * EscalaPlanos
+                  Text: ="Salvo · " & Coalesce(ThisItem.status, "Sem status")
+                  Visible: =varAcaoAberta = ThisItem.idAcao && If(ThisItem.alterado, 312, 272) * ProgressoDetalhe >= 35
+                  Width: =galPlanosAcao.TemplateWidth - 145 * EscalaPlanos
+                  X: =130 * EscalaPlanos
+                  Y: =113 * EscalaPlanos
+            - btnOpcaoStatus1Lista:
+                Control: Classic/Button
+                Properties:
+                  Align: =Align.Left
+                  BorderColor: =If(ThisItem.statusExibido = "Não iniciada", LookUp(PaletaStatus, nome = "Não iniciada", faixa), BordaSuave)
+                  BorderThickness: =1
+                  Color: =TextoPrincipal
+                  DisabledBorderColor: =BordaSuave
+                  DisabledColor: =CinzaUsiminas
+                  DisabledFill: =ColorValue("#E4E6E3")
+                  DisplayMode: =If(IsBlank(varConfirmacao), DisplayMode.Edit, DisplayMode.Disabled)
+                  Fill: =If(ThisItem.statusExibido = "Não iniciada", LookUp(PaletaStatus, nome = "Não iniciada", fundo), Color.White)
+                  FocusedBorderColor: =TextoPrincipal
+                  FocusedBorderThickness: =2
+                  Font: =Font.'Segoe UI'
+                  FontWeight: =If(ThisItem.statusExibido = "Não iniciada", FontWeight.Semibold, FontWeight.Normal)
+                  Height: =40 * EscalaPlanos
+                  HoverColor: =VerdeProfundo
+                  HoverFill: =FundoSelecao
+                  OnSelect: |-
+                    =With({escolha: "Não iniciada"},
+                        RemoveIf(colPendentes, idAcao = ThisItem.idAcao);
+                        If(escolha <> ThisItem.status,
+                            Collect(colPendentes, {idAcao: ThisItem.idAcao, statusAnterior: ThisItem.status, novoStatus: escolha})
+                        )
+                    )
+                  PaddingLeft: =12 * EscalaPlanos
+                  PaddingRight: =28 * EscalaPlanos
+                  PressedColor: =VerdeProfundo
+                  PressedFill: =FundoSelecao
+                  RadiusBottomLeft: =4 * EscalaPlanos
+                  RadiusBottomRight: =4 * EscalaPlanos
+                  RadiusTopLeft: =4 * EscalaPlanos
+                  RadiusTopRight: =4 * EscalaPlanos
+                  Size: =11 * EscalaPlanos
+                  Text: =If(ThisItem.statusExibido = "Não iniciada", "●   ", "○   ") & "Não iniciada"
+                  Tooltip: ="Não iniciada" & If(ThisItem.statusExibido = "Não iniciada", " · selecionado") & If(ThisItem.status = "Não iniciada", " · status salvo")
+                  Visible: =varAcaoAberta = ThisItem.idAcao && If(ThisItem.alterado, 312, 272) * ProgressoDetalhe >= 79
+                  Width: =galPlanosAcao.TemplateWidth - 33 * EscalaPlanos
+                  X: =17 * EscalaPlanos
+                  Y: =145 * EscalaPlanos
+            - lblMarcadorSalvo1Lista:
+                Control: Label
+                Properties:
+                  Align: =Align.Center
+                  Color: =LookUp(PaletaStatus, nome = "Não iniciada", tinta)
+                  Font: =Font.'Segoe UI'
+                  Height: =btnOpcaoStatus1Lista.Height
+                  PaddingBottom: =0
+                  PaddingLeft: =0
+                  PaddingRight: =0
+                  PaddingTop: =0
+                  Size: =8 * EscalaPlanos
+                  Text: ="●"
+                  Visible: =varAcaoAberta = ThisItem.idAcao && If(ThisItem.alterado, 312, 272) * ProgressoDetalhe >= 79 && ThisItem.status = "Não iniciada"
+                  Width: =20 * EscalaPlanos
+                  X: =btnOpcaoStatus1Lista.X + btnOpcaoStatus1Lista.Width - 26 * EscalaPlanos
+                  Y: =145 * EscalaPlanos
+            - btnOpcaoStatus2Lista:
+                Control: Classic/Button
+                Properties:
+                  Align: =Align.Left
+                  BorderColor: =If(ThisItem.statusExibido = "Em andamento", LookUp(PaletaStatus, nome = "Em andamento", faixa), BordaSuave)
+                  BorderThickness: =1
+                  Color: =TextoPrincipal
+                  DisabledBorderColor: =BordaSuave
+                  DisabledColor: =CinzaUsiminas
+                  DisabledFill: =ColorValue("#E4E6E3")
+                  DisplayMode: =If(IsBlank(varConfirmacao), DisplayMode.Edit, DisplayMode.Disabled)
+                  Fill: =If(ThisItem.statusExibido = "Em andamento", LookUp(PaletaStatus, nome = "Em andamento", fundo), Color.White)
+                  FocusedBorderColor: =TextoPrincipal
+                  FocusedBorderThickness: =2
+                  Font: =Font.'Segoe UI'
+                  FontWeight: =If(ThisItem.statusExibido = "Em andamento", FontWeight.Semibold, FontWeight.Normal)
+                  Height: =40 * EscalaPlanos
+                  HoverColor: =VerdeProfundo
+                  HoverFill: =FundoSelecao
+                  OnSelect: |-
+                    =With({escolha: "Em andamento"},
+                        RemoveIf(colPendentes, idAcao = ThisItem.idAcao);
+                        If(escolha <> ThisItem.status,
+                            Collect(colPendentes, {idAcao: ThisItem.idAcao, statusAnterior: ThisItem.status, novoStatus: escolha})
+                        )
+                    )
+                  PaddingLeft: =12 * EscalaPlanos
+                  PaddingRight: =28 * EscalaPlanos
+                  PressedColor: =VerdeProfundo
+                  PressedFill: =FundoSelecao
+                  RadiusBottomLeft: =4 * EscalaPlanos
+                  RadiusBottomRight: =4 * EscalaPlanos
+                  RadiusTopLeft: =4 * EscalaPlanos
+                  RadiusTopRight: =4 * EscalaPlanos
+                  Size: =11 * EscalaPlanos
+                  Text: =If(ThisItem.statusExibido = "Em andamento", "●   ", "○   ") & "Em andamento"
+                  Tooltip: ="Em andamento" & If(ThisItem.statusExibido = "Em andamento", " · selecionado") & If(ThisItem.status = "Em andamento", " · status salvo")
+                  Visible: =varAcaoAberta = ThisItem.idAcao && If(ThisItem.alterado, 312, 272) * ProgressoDetalhe >= 124
+                  Width: =galPlanosAcao.TemplateWidth - 33 * EscalaPlanos
+                  X: =17 * EscalaPlanos
+                  Y: =190 * EscalaPlanos
+            - lblMarcadorSalvo2Lista:
+                Control: Label
+                Properties:
+                  Align: =Align.Center
+                  Color: =LookUp(PaletaStatus, nome = "Em andamento", tinta)
+                  Font: =Font.'Segoe UI'
+                  Height: =btnOpcaoStatus2Lista.Height
+                  PaddingBottom: =0
+                  PaddingLeft: =0
+                  PaddingRight: =0
+                  PaddingTop: =0
+                  Size: =8 * EscalaPlanos
+                  Text: ="●"
+                  Visible: =varAcaoAberta = ThisItem.idAcao && If(ThisItem.alterado, 312, 272) * ProgressoDetalhe >= 124 && ThisItem.status = "Em andamento"
+                  Width: =20 * EscalaPlanos
+                  X: =btnOpcaoStatus2Lista.X + btnOpcaoStatus2Lista.Width - 26 * EscalaPlanos
+                  Y: =190 * EscalaPlanos
+            - btnOpcaoStatus3Lista:
+                Control: Classic/Button
+                Properties:
+                  Align: =Align.Left
+                  BorderColor: =If(ThisItem.statusExibido = "Realizada", LookUp(PaletaStatus, nome = "Realizada", faixa), BordaSuave)
+                  BorderThickness: =1
+                  Color: =TextoPrincipal
+                  DisabledBorderColor: =BordaSuave
+                  DisabledColor: =CinzaUsiminas
+                  DisabledFill: =ColorValue("#E4E6E3")
+                  DisplayMode: =If(IsBlank(varConfirmacao), DisplayMode.Edit, DisplayMode.Disabled)
+                  Fill: =If(ThisItem.statusExibido = "Realizada", LookUp(PaletaStatus, nome = "Realizada", fundo), Color.White)
+                  FocusedBorderColor: =TextoPrincipal
+                  FocusedBorderThickness: =2
+                  Font: =Font.'Segoe UI'
+                  FontWeight: =If(ThisItem.statusExibido = "Realizada", FontWeight.Semibold, FontWeight.Normal)
+                  Height: =40 * EscalaPlanos
+                  HoverColor: =VerdeProfundo
+                  HoverFill: =FundoSelecao
+                  OnSelect: |-
+                    =With({escolha: "Realizada"},
+                        RemoveIf(colPendentes, idAcao = ThisItem.idAcao);
+                        If(escolha <> ThisItem.status,
+                            Collect(colPendentes, {idAcao: ThisItem.idAcao, statusAnterior: ThisItem.status, novoStatus: escolha})
+                        )
+                    )
+                  PaddingLeft: =12 * EscalaPlanos
+                  PaddingRight: =28 * EscalaPlanos
+                  PressedColor: =VerdeProfundo
+                  PressedFill: =FundoSelecao
+                  RadiusBottomLeft: =4 * EscalaPlanos
+                  RadiusBottomRight: =4 * EscalaPlanos
+                  RadiusTopLeft: =4 * EscalaPlanos
+                  RadiusTopRight: =4 * EscalaPlanos
+                  Size: =11 * EscalaPlanos
+                  Text: =If(ThisItem.statusExibido = "Realizada", "●   ", "○   ") & "Realizada"
+                  Tooltip: ="Realizada" & If(ThisItem.statusExibido = "Realizada", " · selecionado") & If(ThisItem.status = "Realizada", " · status salvo")
+                  Visible: =varAcaoAberta = ThisItem.idAcao && If(ThisItem.alterado, 312, 272) * ProgressoDetalhe >= 169
+                  Width: =galPlanosAcao.TemplateWidth - 33 * EscalaPlanos
+                  X: =17 * EscalaPlanos
+                  Y: =235 * EscalaPlanos
+            - lblMarcadorSalvo3Lista:
+                Control: Label
+                Properties:
+                  Align: =Align.Center
+                  Color: =LookUp(PaletaStatus, nome = "Realizada", tinta)
+                  Font: =Font.'Segoe UI'
+                  Height: =btnOpcaoStatus3Lista.Height
+                  PaddingBottom: =0
+                  PaddingLeft: =0
+                  PaddingRight: =0
+                  PaddingTop: =0
+                  Size: =8 * EscalaPlanos
+                  Text: ="●"
+                  Visible: =varAcaoAberta = ThisItem.idAcao && If(ThisItem.alterado, 312, 272) * ProgressoDetalhe >= 169 && ThisItem.status = "Realizada"
+                  Width: =20 * EscalaPlanos
+                  X: =btnOpcaoStatus3Lista.X + btnOpcaoStatus3Lista.Width - 26 * EscalaPlanos
+                  Y: =235 * EscalaPlanos
+            - btnOpcaoStatus4Lista:
+                Control: Classic/Button
+                Properties:
+                  Align: =Align.Left
+                  BorderColor: =If(ThisItem.statusExibido = "Atrasada", LookUp(PaletaStatus, nome = "Atrasada", faixa), BordaSuave)
+                  BorderThickness: =1
+                  Color: =TextoPrincipal
+                  DisabledBorderColor: =BordaSuave
+                  DisabledColor: =CinzaUsiminas
+                  DisabledFill: =ColorValue("#E4E6E3")
+                  DisplayMode: =If(IsBlank(varConfirmacao), DisplayMode.Edit, DisplayMode.Disabled)
+                  Fill: =If(ThisItem.statusExibido = "Atrasada", LookUp(PaletaStatus, nome = "Atrasada", fundo), Color.White)
+                  FocusedBorderColor: =TextoPrincipal
+                  FocusedBorderThickness: =2
+                  Font: =Font.'Segoe UI'
+                  FontWeight: =If(ThisItem.statusExibido = "Atrasada", FontWeight.Semibold, FontWeight.Normal)
+                  Height: =40 * EscalaPlanos
+                  HoverColor: =VerdeProfundo
+                  HoverFill: =FundoSelecao
+                  OnSelect: |-
+                    =With({escolha: "Atrasada"},
+                        RemoveIf(colPendentes, idAcao = ThisItem.idAcao);
+                        If(escolha <> ThisItem.status,
+                            Collect(colPendentes, {idAcao: ThisItem.idAcao, statusAnterior: ThisItem.status, novoStatus: escolha})
+                        )
+                    )
+                  PaddingLeft: =12 * EscalaPlanos
+                  PaddingRight: =28 * EscalaPlanos
+                  PressedColor: =VerdeProfundo
+                  PressedFill: =FundoSelecao
+                  RadiusBottomLeft: =4 * EscalaPlanos
+                  RadiusBottomRight: =4 * EscalaPlanos
+                  RadiusTopLeft: =4 * EscalaPlanos
+                  RadiusTopRight: =4 * EscalaPlanos
+                  Size: =11 * EscalaPlanos
+                  Text: =If(ThisItem.statusExibido = "Atrasada", "●   ", "○   ") & "Atrasada"
+                  Tooltip: ="Atrasada" & If(ThisItem.statusExibido = "Atrasada", " · selecionado") & If(ThisItem.status = "Atrasada", " · status salvo")
+                  Visible: =varAcaoAberta = ThisItem.idAcao && If(ThisItem.alterado, 312, 272) * ProgressoDetalhe >= 214
+                  Width: =galPlanosAcao.TemplateWidth - 33 * EscalaPlanos
+                  X: =17 * EscalaPlanos
+                  Y: =280 * EscalaPlanos
+            - lblMarcadorSalvo4Lista:
+                Control: Label
+                Properties:
+                  Align: =Align.Center
+                  Color: =LookUp(PaletaStatus, nome = "Atrasada", tinta)
+                  Font: =Font.'Segoe UI'
+                  Height: =btnOpcaoStatus4Lista.Height
+                  PaddingBottom: =0
+                  PaddingLeft: =0
+                  PaddingRight: =0
+                  PaddingTop: =0
+                  Size: =8 * EscalaPlanos
+                  Text: ="●"
+                  Visible: =varAcaoAberta = ThisItem.idAcao && If(ThisItem.alterado, 312, 272) * ProgressoDetalhe >= 214 && ThisItem.status = "Atrasada"
+                  Width: =20 * EscalaPlanos
+                  X: =btnOpcaoStatus4Lista.X + btnOpcaoStatus4Lista.Width - 26 * EscalaPlanos
+                  Y: =280 * EscalaPlanos
+            - btnOpcaoStatus5Lista:
+                Control: Classic/Button
+                Properties:
+                  Align: =Align.Left
+                  BorderColor: =If(ThisItem.statusExibido = "Cancelada", LookUp(PaletaStatus, nome = "Cancelada", faixa), BordaSuave)
+                  BorderThickness: =1
+                  Color: =TextoPrincipal
+                  DisabledBorderColor: =BordaSuave
+                  DisabledColor: =CinzaUsiminas
+                  DisabledFill: =ColorValue("#E4E6E3")
+                  DisplayMode: =If(IsBlank(varConfirmacao), DisplayMode.Edit, DisplayMode.Disabled)
+                  Fill: =If(ThisItem.statusExibido = "Cancelada", LookUp(PaletaStatus, nome = "Cancelada", fundo), Color.White)
+                  FocusedBorderColor: =TextoPrincipal
+                  FocusedBorderThickness: =2
+                  Font: =Font.'Segoe UI'
+                  FontWeight: =If(ThisItem.statusExibido = "Cancelada", FontWeight.Semibold, FontWeight.Normal)
+                  Height: =40 * EscalaPlanos
+                  HoverColor: =VerdeProfundo
+                  HoverFill: =FundoSelecao
+                  OnSelect: |-
+                    =With({escolha: "Cancelada"},
+                        RemoveIf(colPendentes, idAcao = ThisItem.idAcao);
+                        If(escolha <> ThisItem.status,
+                            Collect(colPendentes, {idAcao: ThisItem.idAcao, statusAnterior: ThisItem.status, novoStatus: escolha})
+                        )
+                    )
+                  PaddingLeft: =12 * EscalaPlanos
+                  PaddingRight: =28 * EscalaPlanos
+                  PressedColor: =VerdeProfundo
+                  PressedFill: =FundoSelecao
+                  RadiusBottomLeft: =4 * EscalaPlanos
+                  RadiusBottomRight: =4 * EscalaPlanos
+                  RadiusTopLeft: =4 * EscalaPlanos
+                  RadiusTopRight: =4 * EscalaPlanos
+                  Size: =11 * EscalaPlanos
+                  Text: =If(ThisItem.statusExibido = "Cancelada", "●   ", "○   ") & "Cancelada"
+                  Tooltip: ="Cancelada" & If(ThisItem.statusExibido = "Cancelada", " · selecionado") & If(ThisItem.status = "Cancelada", " · status salvo")
+                  Visible: =varAcaoAberta = ThisItem.idAcao && If(ThisItem.alterado, 312, 272) * ProgressoDetalhe >= 259
+                  Width: =galPlanosAcao.TemplateWidth - 33 * EscalaPlanos
+                  X: =17 * EscalaPlanos
+                  Y: =325 * EscalaPlanos
+            - lblMarcadorSalvo5Lista:
+                Control: Label
+                Properties:
+                  Align: =Align.Center
+                  Color: =LookUp(PaletaStatus, nome = "Cancelada", tinta)
+                  Font: =Font.'Segoe UI'
+                  Height: =btnOpcaoStatus5Lista.Height
+                  PaddingBottom: =0
+                  PaddingLeft: =0
+                  PaddingRight: =0
+                  PaddingTop: =0
+                  Size: =8 * EscalaPlanos
+                  Text: ="●"
+                  Visible: =varAcaoAberta = ThisItem.idAcao && If(ThisItem.alterado, 312, 272) * ProgressoDetalhe >= 259 && ThisItem.status = "Cancelada"
+                  Width: =20 * EscalaPlanos
+                  X: =btnOpcaoStatus5Lista.X + btnOpcaoStatus5Lista.Width - 26 * EscalaPlanos
+                  Y: =325 * EscalaPlanos
+            - btnDesfazerPlanoLista:
+                Control: Classic/Button
+                Properties:
+                  Align: =Align.Left
+                  BorderColor: =VerdeUsiminas
+                  BorderThickness: =0
+                  Color: =VerdeUsiminas
+                  DisabledBorderColor: =BordaSuave
+                  DisabledColor: =CinzaUsiminas
+                  DisabledFill: =Color.Transparent
+                  DisplayMode: =If(IsBlank(varConfirmacao), DisplayMode.Edit, DisplayMode.Disabled)
+                  Fill: =Color.Transparent
+                  FocusedBorderColor: =TextoPrincipal
+                  FocusedBorderThickness: =2
+                  Font: =Font.'Segoe UI'
+                  Height: =36 * EscalaPlanos
+                  HoverColor: =VerdeProfundo
+                  HoverFill: =FundoSelecao
+                  OnSelect: =RemoveIf(colPendentes, idAcao = ThisItem.idAcao)
+                  PaddingLeft: =0
+                  PressedColor: =VerdeProfundo
+                  PressedFill: =FundoSelecao
+                  RadiusBottomLeft: =4 * EscalaPlanos
+                  RadiusBottomRight: =4 * EscalaPlanos
+                  RadiusTopLeft: =4 * EscalaPlanos
+                  RadiusTopRight: =4 * EscalaPlanos
+                  Size: =10 * EscalaPlanos
+                  Text: ="Desfazer alteração"
+                  Tooltip: ="Desfazer alteração de " & ThisItem.nomeAcao
+                  Visible: =varAcaoAberta = ThisItem.idAcao && ThisItem.alterado && If(ThisItem.alterado, 312, 272) * ProgressoDetalhe >= 305
+                  Width: =galPlanosAcao.TemplateWidth - 34 * EscalaPlanos
+                  X: =17 * EscalaPlanos
+                  Y: =375 * EscalaPlanos
+            - lblLimitePlanoLista:
+                Control: Label
+                Properties:
+                  Color: =Color.Transparent
+                  Height: =1 * EscalaPlanos
+                  PaddingBottom: =0
+                  PaddingTop: =0
+                  Size: =1 * EscalaPlanos
+                  Text: =""
+                  Width: =1 * EscalaPlanos
+                  Y: =(105 + If(varAcaoAberta = ThisItem.idAcao, If(ThisItem.alterado, 312, 272) * ProgressoDetalhe, 0)) * EscalaPlanos
+      - lblSemPlanosTituloLista:
+          Control: Label
+          Properties:
+            Align: =Align.Center
+            Color: =TextoPrincipal
+            Font: =Font.'Segoe UI'
+            FontWeight: =FontWeight.Semibold
+            Height: =28 * EscalaPlanos
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingRight: =0
+            PaddingTop: =0
+            Size: =12 * EscalaPlanos
+            Text: =If(IsEmpty(AcoesAutorizadas), "Nenhum plano atribuído", "Nenhum plano neste status")
+            Visible: =IsEmpty(AcoesFiltradas)
+            Width: =fundoTelaPlanos.Width - 32 * EscalaPlanos
+            X: =fundoTelaPlanos.X + 16 * EscalaPlanos
+            Y: =galPlanosAcao.Y + 24 * EscalaPlanos
+      - lblSemPlanosLista:
+          Control: Label
+          Properties:
+            Align: =Align.Center
+            Color: =CinzaUsiminas
+            Font: =Font.'Segoe UI'
+            Height: =55 * EscalaPlanos
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingRight: =0
+            PaddingTop: =0
+            Size: =10 * EscalaPlanos
+            Text: =If(IsBlank(varMatricula), "Valide seu acesso para consultar os planos.", IsEmpty(AcoesAutorizadas), "Você não tem planos atribuídos. Em caso de dúvida, procure seu BP de RH.", "Limpe o filtro para ver todos os planos.")
+            Visible: =lblSemPlanosTituloLista.Visible
+            Width: =fundoTelaPlanos.Width - 32 * EscalaPlanos
+            X: =fundoTelaPlanos.X + 16 * EscalaPlanos
+            Y: =lblSemPlanosTituloLista.Y + lblSemPlanosTituloLista.Height
+      - fundoRodapeLista:
+          Control: Rectangle
+          Properties:
+            BorderColor: =BordaSuave
+            BorderThickness: =1
+            Fill: =Color.White
+            Height: =68 * EscalaPlanos
+            Width: =fundoTelaPlanos.Width
+            X: =fundoTelaPlanos.X
+            Y: =fundoTelaPlanos.Y + fundoTelaPlanos.Height - Self.Height
+      - lblPendenciasLista:
+          Control: Label
+          Properties:
+            Color: =CinzaUsiminas
+            Font: =Font.'Segoe UI'
+            Height: =44 * EscalaPlanos
+            Live: =Live.Polite
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingRight: =0
+            PaddingTop: =0
+            Size: =9 * EscalaPlanos
+            Text: |-
+              =With({total: CountRows(colPendentes)}, Switch(total, 0, "Nenhuma alteração pendente", 1, "1 alteração não salva", total & " alterações não salvas"))
+            Width: =Max(0, btnDescartarLista.X - Self.X - 8 * EscalaPlanos)
+            X: =fundoRodapeLista.X + 16 * EscalaPlanos
+            Y: =btnSalvarLista.Y
+      - btnDescartarLista:
+          Control: Classic/Button
+          Properties:
+            BorderColor: =VerdeUsiminas
+            BorderThickness: =1
+            Color: =VerdeUsiminas
+            DisabledBorderColor: =BordaSuave
+            DisabledColor: =CinzaUsiminas
+            DisabledFill: =ColorValue("#E4E6E3")
+            DisplayMode: =If(IsEmpty(colPendentes) || !IsBlank(varConfirmacao), DisplayMode.Disabled, DisplayMode.Edit)
+            Fill: =Color.White
+            FocusedBorderColor: =TextoPrincipal
+            FocusedBorderThickness: =2
+            Font: =Font.'Segoe UI'
+            Height: =44 * EscalaPlanos
+            HoverColor: =VerdeProfundo
+            HoverFill: =FundoSelecao
+            OnSelect: =Set(varConfirmacao, "descartar"); SetFocus(btnCancelarConfirmacaoLista)
+            PressedColor: =VerdeProfundo
+            PressedFill: =FundoSelecao
+            RadiusBottomLeft: =4 * EscalaPlanos
+            RadiusBottomRight: =4 * EscalaPlanos
+            RadiusTopLeft: =4 * EscalaPlanos
+            RadiusTopRight: =4 * EscalaPlanos
+            Size: =11 * EscalaPlanos
+            Text: ="Descartar"
+            Width: =85 * EscalaPlanos
+            X: =btnSalvarLista.X - Self.Width - 8 * EscalaPlanos
+            Y: =btnSalvarLista.Y
+      - btnSalvarLista:
+          Control: Classic/Button
+          Properties:
+            BorderColor: =BordaSuave
+            BorderThickness: =0
+            Color: =Color.White
+            DisabledBorderColor: =BordaSuave
+            DisabledColor: =CinzaUsiminas
+            DisabledFill: =ColorValue("#E4E6E3")
+            DisplayMode: =If(IsEmpty(colPendentes) || !IsBlank(varConfirmacao), DisplayMode.Disabled, DisplayMode.Edit)
+            Fill: =VerdeUsiminas
+            FocusedBorderColor: =TextoPrincipal
+            FocusedBorderThickness: =2
+            Font: =Font.'Segoe UI'
+            Height: =44 * EscalaPlanos
+            HoverColor: =Color.White
+            HoverFill: =VerdeProfundo
+            OnSelect: |-
+              =If(
+                  CountIf(colPendentes As mudanca, LookUp(varBaseDemo, idAcao = mudanca.idAcao, responsavel) <> varMatricula || !(mudanca.novoStatus in ["Não iniciada", "Em andamento", "Realizada", "Atrasada", "Cancelada"]) || LookUp(varBaseDemo, idAcao = mudanca.idAcao, status) <> mudanca.statusAnterior) > 0,
+                  Notify("Não foi possível salvar. Confira os status atuais.", NotificationType.Error),
+                  IfError(
+                      Set(varBaseDemo, ForAll(varBaseDemo As acao, With({mudanca: LookUp(colPendentes, idAcao = acao.idAcao)}, If(IsBlank(mudanca.idAcao), acao, Patch(acao, {status: mudanca.novoStatus})))));
+                      If(CountIf(colPendentes As mudanca, LookUp(varBaseDemo, idAcao = mudanca.idAcao, status) <> mudanca.novoStatus) = 0,
+                          Clear(colPendentes);
+                          Set(varAcaoAberta, Blank());
+                          Notify("Alterações salvas na demonstração.", NotificationType.Success),
+                          Notify("Gravação não confirmada.", NotificationType.Error)
+                      ),
+                      Notify("Gravação não confirmada.", NotificationType.Error)
+                  )
+              )
+            PressedColor: =Color.White
+            PressedFill: =VerdeProfundo
+            RadiusBottomLeft: =4 * EscalaPlanos
+            RadiusBottomRight: =4 * EscalaPlanos
+            RadiusTopLeft: =4 * EscalaPlanos
+            RadiusTopRight: =4 * EscalaPlanos
+            Size: =11 * EscalaPlanos
+            Text: =If(IsEmpty(colPendentes), "Salvar", "Salvar (" & CountRows(colPendentes) & ")")
+            Width: =84 * EscalaPlanos
+            X: =fundoRodapeLista.X + fundoRodapeLista.Width - Self.Width - 16 * EscalaPlanos
+            Y: =fundoRodapeLista.Y + 12 * EscalaPlanos
+      - fundoConfirmacaoLista:
+          Control: Rectangle
+          Properties:
+            Fill: =RGBA(0, 0, 0, 0.45)
+            Height: =Parent.Height
+            Visible: =!IsBlank(varConfirmacao)
+            Width: =Parent.Width
+      - cartaoConfirmacaoLista:
+          Control: Rectangle
+          Properties:
+            Fill: =Color.White
+            Height: =182 * EscalaPlanos
+            Visible: =fundoConfirmacaoLista.Visible
+            Width: =Min(380 * EscalaPlanos, fundoTelaPlanos.Width - 36 * EscalaPlanos)
+            X: =(Parent.Width - Self.Width) / 2
+            Y: =(Parent.Height - Self.Height) / 2
+      - lblConfirmacaoTituloLista:
+          Control: Label
+          Properties:
+            Color: =TextoPrincipal
+            Font: =Font.'Segoe UI'
+            FontWeight: =FontWeight.Bold
+            Height: =30 * EscalaPlanos
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingRight: =0
+            PaddingTop: =0
+            Role: =TextRole.Heading2
+            Size: =13 * EscalaPlanos
+            Text: =If(varConfirmacao = "sair", "Sair sem salvar?", "Descartar alterações?")
+            Visible: =cartaoConfirmacaoLista.Visible
+            Width: =cartaoConfirmacaoLista.Width - 36 * EscalaPlanos
+            X: =cartaoConfirmacaoLista.X + 18 * EscalaPlanos
+            Y: =cartaoConfirmacaoLista.Y + 14 * EscalaPlanos
+      - lblConfirmacaoMensagemLista:
+          Control: Label
+          Properties:
+            Color: =CinzaUsiminas
+            Font: =Font.'Segoe UI'
+            Height: =57 * EscalaPlanos
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingRight: =0
+            PaddingTop: =0
+            Size: =11 * EscalaPlanos
+            Text: =If(varConfirmacao = "sair", "Existem alterações não salvas. Deseja sair mesmo assim?", "As alterações não salvas serão perdidas.")
+            Visible: =cartaoConfirmacaoLista.Visible
+            Width: =lblConfirmacaoTituloLista.Width
+            X: =lblConfirmacaoTituloLista.X
+            Y: =lblConfirmacaoTituloLista.Y + lblConfirmacaoTituloLista.Height
+      - btnCancelarConfirmacaoLista:
+          Control: Classic/Button
+          Properties:
+            BorderColor: =VerdeUsiminas
+            BorderThickness: =1
+            Color: =VerdeUsiminas
+            DisabledBorderColor: =BordaSuave
+            DisabledColor: =CinzaUsiminas
+            DisabledFill: =ColorValue("#E4E6E3")
+            Fill: =Color.White
+            FocusedBorderColor: =TextoPrincipal
+            FocusedBorderThickness: =2
+            Font: =Font.'Segoe UI'
+            Height: =44 * EscalaPlanos
+            HoverColor: =VerdeProfundo
+            HoverFill: =FundoSelecao
+            OnSelect: |-
+              =With({origem: varConfirmacao}, Set(varConfirmacao, Blank()); If(origem = "sair", SetFocus(btnSairPlanosLista), SetFocus(btnDescartarLista)))
+            PressedColor: =VerdeProfundo
+            PressedFill: =FundoSelecao
+            RadiusBottomLeft: =4 * EscalaPlanos
+            RadiusBottomRight: =4 * EscalaPlanos
+            RadiusTopLeft: =4 * EscalaPlanos
+            RadiusTopRight: =4 * EscalaPlanos
+            Size: =11 * EscalaPlanos
+            Text: ="Cancelar"
+            Tooltip: =lblConfirmacaoTituloLista.Text & " " & lblConfirmacaoMensagemLista.Text
+            Visible: =cartaoConfirmacaoLista.Visible
+            Width: =(cartaoConfirmacaoLista.Width - 44 * EscalaPlanos) / 2
+            X: =lblConfirmacaoTituloLista.X
+            Y: =cartaoConfirmacaoLista.Y + cartaoConfirmacaoLista.Height - Self.Height - 16 * EscalaPlanos
+      - btnConfirmarAcaoLista:
+          Control: Classic/Button
+          Properties:
+            BorderColor: =BordaSuave
+            BorderThickness: =0
+            Color: =Color.White
+            DisabledBorderColor: =BordaSuave
+            DisabledColor: =CinzaUsiminas
+            DisabledFill: =ColorValue("#E4E6E3")
+            Fill: =VerdeUsiminas
+            FocusedBorderColor: =TextoPrincipal
+            FocusedBorderThickness: =2
+            Font: =Font.'Segoe UI'
+            Height: =44 * EscalaPlanos
+            HoverColor: =Color.White
+            HoverFill: =VerdeProfundo
+            OnSelect: |-
+              =With({acao: varConfirmacao},
+                  Clear(colPendentes);
+                  Set(varConfirmacao, Blank());
+                  If(acao = "sair",
+                      Set(varMatricula, Blank());
+                      Navigate(scrEntrada, ScreenTransition.Fade),
+                      SetFocus(btnSairPlanosLista)
+                  )
+              )
+            PressedColor: =Color.White
+            PressedFill: =VerdeProfundo
+            RadiusBottomLeft: =4 * EscalaPlanos
+            RadiusBottomRight: =4 * EscalaPlanos
+            RadiusTopLeft: =4 * EscalaPlanos
+            RadiusTopRight: =4 * EscalaPlanos
+            Size: =11 * EscalaPlanos
+            Text: =If(varConfirmacao = "sair", "Sair", "Descartar")
+            Visible: =cartaoConfirmacaoLista.Visible
+            Width: =btnCancelarConfirmacaoLista.Width
+            X: =btnCancelarConfirmacaoLista.X + btnCancelarConfirmacaoLista.Width + 8 * EscalaPlanos
+            Y: =btnCancelarConfirmacaoLista.Y
