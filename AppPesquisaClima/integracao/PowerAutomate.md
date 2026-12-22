@@ -2,6 +2,13 @@
 
 O Canvas chama dois fluxos com gatilho **Power Apps (V2)**. O Excel é acessado pela conexão operacional aprovada. Cada fluxo responde ao Canvas com a saída de texto `respostaJson`. Os exemplos executáveis como dados estão em [contratos.json](contratos.json). A escrita recebe uma entrada de texto `alteracoesJson`, contendo diretamente o array de alterações. O formato do PRD é lógico e o array é transportado nessa entrada sem envelope adicional.
 
+## Fluxo confirmado para o Canvas
+
+A conta Microsoft já autenticada identifica o invocador. A tela inicial pede somente a chave de rede. Na primeira consulta, o fluxo deve comparar a chave informada com a chave do vínculo ativo resolvido para essa conta e recusar qualquer divergência. A própria associação fornece a matrícula. O app deve encaminhar ao fluxo somente a chave como confirmação de vínculo, sem tratar valores fornecidos pela interface como identidade.
+
+A lista desta versão retorna somente planos com a matrícula do invocador no campo de responsável principal (J). A projeção para o Canvas usa ID interno, título e status. A gravação em lote deve aplicar o mesmo escopo de responsável principal e confirmar cada status salvo. A especificação anterior abaixo descreve também autorizações adicionais em AD e campos ampliados. Esses pontos precisam ser alinhados nos fluxos e scripts antes de conectar a base real ao novo Canvas.
+
+
 ## Parâmetros operacionais
 
 | Parâmetro | Valor em desenvolvimento |

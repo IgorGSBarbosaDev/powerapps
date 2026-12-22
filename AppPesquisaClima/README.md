@@ -2,9 +2,13 @@
 
 O RH consolida em Excel no SharePoint os planos de ação BC e WC acompanhados pelo Power BI. A aplicação permite que gestores e embaixadores consultem seus planos e atualizem os status em lote, reduzindo a distribuição e a consolidação manual de planilhas. Consulte o [PRD](PRD_PowerApps_Planos_de_Acao_Clima_2026.md) para as regras e a matriz de homologação.
 
+Consulte [Acessos do projeto](ACESSOS.md) para abrir o app e localizar o ambiente e as integrações.
+
 ## Demonstração navegável
 
 Abra o [protótipo de planos de ação](prototipo/prototipo_planos_acao_clima.html) no Chrome ou Edge. O HTML reúne uma tela de acesso por chave e uma lista de cartões expansíveis, com resumo por status, filtros, edição de status e rodapé fixo. As alterações usam dados sintéticos em memória. As chaves `T00123` e `T00456` simulam o acesso com e sem planos atribuídos, respectivamente.
+
+O [estudo de interface](prototipo/estudo-interface.html) reúne as propostas visuais para comparação.
 
 ## Canvas App
 
