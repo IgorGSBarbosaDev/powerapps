@@ -1,28 +1,27 @@
-﻿# Desenvolvimento de apps no Power Apps
+# Desenvolvimento de projetos Power Platform
 
-Estas instruções se aplicam a todos os apps deste workspace.
+Este repositório reúne projetos independentes de Power Platform, incluindo apps Canvas e model-driven, soluções, fluxos Power Automate, agentes Copilot Studio e integrações com Dataverse, SharePoint, Excel ou Power BI.
 
 ## Organização do workspace
 
-- Crie uma pasta na raiz para cada app novo, com nome descritivo em kebab-case. Para um app existente, reutilize sua pasta. Mantenha documentação, arquivos de apoio e eventuais exportações dentro da pasta do respectivo app.
-- Antes de começar, leia o `README.md` do app e confirme qual app e ambiente do Power Platform correspondem à tarefa. Se o app ainda não tiver documentação, crie o arquivo na pasta dele.
+- Crie uma pasta na raiz por projeto, com nome descritivo em kebab-case. Reutilize a pasta dos projetos existentes. Mantenha código, documentação, testes e exportações dentro dela.
+- Antes de trabalhar, leia o `README.md` e o `ACESSOS.md` do projeto. Use-os para identificar o ambiente, o recurso e os MCPs relacionados à tarefa. Se faltarem, crie-os na pasta do projeto com as informações verificadas.
+- Use o `README.md` para registrar objetivo, público, funcionalidades, regras, integrações, configuração, limitações e histórico. Atualize as seções afetadas junto com a mudança.
+- Use o `ACESSOS.md` como ponto de entrada para desenvolvimento. Registre os links estáveis para abrir, editar ou executar cada recurso, os ambientes e IDs relevantes, os MCPs e como conectá-los, as permissões necessárias e o que falta confirmar. Inclua os links para código, testes e documentação local. Mantenha credenciais, dados pessoais e links temporários de sessão fora do repositório.
 
-## Criação e edição via MCP
+## Desenvolvimento via MCP
 
-- Use obrigatoriamente o MCP do Power Apps para criar e editar apps. Para apps Canvas, use o MCP Canvas Authoring.
-- Antes de editar, conecte-se ao app e ao ambiente corretos pelo MCP. Inspecione as telas, os controles, as fórmulas e as fontes de dados relacionados à mudança. Verifique pelo MCP o resultado depois de salvar.
-- Se o MCP estiver indisponível ou não oferecer a operação necessária, informe o bloqueio e avance com o trabalho que não depende dessa operação. Mantenha o MCP como via obrigatória também nesses casos.
+| Recurso | MCP a usar |
+| --- | --- |
+| Power Apps Canvas | Canvas Authoring para criar e editar com coautoria, inspecionar controles e fórmulas, validar e sincronizar. |
+| Power Apps model-driven e soluções | MCP do Power Apps com suporte à operação. Use o MCP Dataverse nas operações de dados ou metadados que ele oferecer. |
+| Power Automate | FlowAgent para localizar fluxos, inspecionar conexões, validar mudanças e verificar execuções quando fizer parte da tarefa. |
+| Copilot Studio | MCP do Copilot Studio para verificar sessão e ambiente e usar as ferramentas de autoria disponibilizadas após a conexão. |
+| Dados e integrações | MCP do serviço envolvido quando oferecer a operação necessária. Use Microsoft Learn para consultar documentação técnica. |
 
-## Documentação viva
-
-Mantenha um `README.md` por app, na pasta dele. Registre:
-
-- A ideia do projeto, o problema que resolve, o contexto que motivou sua criação e o público-alvo.
-- As funcionalidades disponíveis, os fluxos principais e as regras de negócio.
-- As fontes de dados, integrações, dependências e instruções de configuração ou acesso relevantes. Mantenha credenciais e dados pessoais fora da documentação.
-- As decisões que afetam o uso ou a manutenção, as limitações conhecidas e as funcionalidades planejadas, quando existirem.
-
-Na mesma tarefa que implementar, alterar ou remover uma funcionalidade, atualize as seções afetadas. Faça o README descrever o comportamento atual e registre brevemente o que entrou, mudou ou saiu em um histórico no próprio arquivo.
+- Use o MCP indicado para criar ou editar ativos no Power Platform. Confirme a conta, o ambiente e o ID do recurso antes de gravar. Inspecione o estado atual pelo MCP e verifique o resultado depois de salvar.
+- Para Canvas, abra o app no Studio com coautoria ativa, mantenha a aba aberta e conecte o Canvas Authoring ao app e ambiente corretos. Ao iniciar um app novo, prepare o app-base salvo no Studio para a sessão de autoria.
+- Valide acesso com uma leitura do recurso no ambiente certo. Registro do servidor, inicialização e listagem de ferramentas são verificações de disponibilidade. Se a conexão ou operação estiver indisponível, registre o bloqueio e avance com documentação, protótipos e testes locais que possam ser feitos separadamente. Mantenha o MCP como via para a alteração no ambiente.
 
 ## Boas práticas de desenvolvimento
 
