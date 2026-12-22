@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estudo de interface · Pesquisa de Clima</title>
+<style>
+:root{color-scheme:light;--green:#257226;--lime:#84bd00;--gray:#63666a;--forest:#173921;--ink:#172b20;--line:#d8e1d7;--page:#eaf0e8;--white:#fff;font:16px/1.5 "Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink)}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+button:disabled{cursor:default}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+::selection{background:#daefab;color:var(--forest)}
+h1,h2,p{margin:0}
+h1,h2{letter-spacing:-.035em;line-height:1.08}
+h1{font-size:clamp(32px,5vw,56px)}
+h2{font-size:clamp(28px,5cqi,38px)}
+a{color:var(--green);text-underline-offset:3px}
+.shell{width:min(1280px,100% - 64px);margin:auto;padding:44px 0 35px}
+.intro{display:grid;gap:12px;margin-bottom:28px}
+.intro p{color:#4b574f;max-width:60ch}
+.toolbar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-bottom:20px}
+.choices{display:flex;flex-wrap:wrap;gap:6px}
+.choice{min-height:44px;background:transparent;border:1px solid #b6c6b6;border-radius:7px;padding:8px 14px;font-size:14px;font-weight:650}
+.choice[aria-pressed=true]{background:var(--forest);border-color:var(--forest);color:white}
+.choice:hover:not([aria-pressed=true]){background:#dce8da}
+.preview{display:grid;grid-template-columns:minmax(290px,.68fr) minmax(0,1.32fr);gap:16px;align-items:stretch}
+.screen{container-type:inline-size;overflow:hidden;background:#fff;border-radius:14px;box-shadow:0 10px 32px -19px #203b29aa}
+.brand{font-weight:750;letter-spacing:.075em;font-size:14px;display:flex;align-items:center;gap:9px}
+.brand::before{content:"";width:13px;height:13px;background:var(--lime);display:block}
+.access{background:#f9fbf8}
+.access-head{padding:24px 28px;background:var(--forest);color:white;min-height:154px;display:flex;flex-direction:column;justify-content:space-between;gap:30px}
+.access-head h2{font-size:clamp(30px,9cqi,38px);max-width:12ch;text-wrap:balance}
+.access-head h2 span{color:#ddf4ac}
+.access-body{padding:32px 28px}
+form{margin:0}
+label{display:block;font-weight:650;margin-bottom:7px}
+input{width:100%;min-height:52px;background:white;border:1px solid #8c9e8e;border-radius:7px;padding:10px 12px;caret-color:var(--green)}
+input::placeholder{color:#63666a}
+.primary{background:var(--green);color:#fff;border:1px solid var(--green);border-radius:7px;min-height:48px;padding:10px 22px;font-weight:700}
+.primary:hover:not(:disabled){background:var(--forest)}
+.primary:disabled{color:#515f56;background:#e6ebe5;border-color:#d7e0d5}
+form .primary{width:100%;margin-top:16px}
+.message{font-size:14px;margin-top:9px;color:#992d22}
+.message:empty{display:none}
+.sample{font-size:14px;margin-top:17px;color:#4b574f}
+.sample code{font-size:14px;color:var(--forest);font-weight:700}
+.list-head{background:var(--forest);color:#fff;padding:24px 28px 27px}
+.list-head .brand{margin-bottom:23px}
+.list-head p{color:#e1efdd;margin-top:9px;font-size:15px}
+.list-body{padding:16px 24px 0}
+.rows{list-style:none;padding:0;margin:0}
+.row{border-bottom:1px solid var(--line)}
+.row-toggle{display:grid;grid-template-columns:minmax(0,1fr) auto 16px;gap:12px;align-items:center;width:100%;min-height:70px;padding:13px 12px;border:0;background:transparent;text-align:left}
+.row-toggle:hover,.row-toggle[aria-expanded=true]{background:#edf5e9}
+.title{font-size:17px;font-weight:650;line-height:1.32;overflow-wrap:anywhere}
+.status{display:inline-flex;align-items:center;gap:7px;border-radius:6px;padding:5px 9px;background:var(--tone);color:var(--text);font-weight:650;font-size:14px;white-space:nowrap}
+.status::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.s0{--tone:#eef0ee;--text:#46534b}
+.s1{--tone:#e5eed9;--text:#365b1f}
+.s2{--tone:#dcefe1;--text:#185331}
+.s3{--tone:#f9e8e0;--text:#8e3823}
+.s4{--tone:#eeebf1;--text:#594768}
+.chevron{height:8px;width:8px;border-right:2px solid #435548;border-bottom:2px solid #435548;transform:rotate(45deg);justify-self:center;margin-top:-4px}
+[aria-expanded=true] .chevron{transform:rotate(225deg);margin-top:4px}
+.editor{padding:0 12px 15px;background:#edf5e9}
+.editor[hidden],.columns[hidden]{display:none}
+.options{display:flex;flex-wrap:wrap;gap:6px}
+.option{font-size:14px;font-weight:600;background:#fff;border:1px solid #9dad9d;border-radius:6px;min-height:44px;padding:6px 10px}
+.option:hover{background:#dcebd8}
+.option[aria-pressed=true]{color:white;background:var(--green);border-color:var(--green)}
+.list-foot{padding:16px 0;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.feedback{font-size:14px;color:#435548;min-width:0}
+.task .access-head{background:#e0eddd;color:var(--forest)}
+.task .access-head h2 span{color:var(--green)}
+.task .list-head{background:#fff;color:var(--ink);border-bottom:1px solid var(--line)}
+.task .list-head p{color:#48574e}
+.task .row-toggle{min-height:78px;padding-inline:6px}
+.task .status{background:transparent;padding-inline:0}
+.task .row-toggle:hover,.task .row-toggle[aria-expanded=true]{background:#ecf4eb}
+.table .access{background:#fff}
+.table .access-head{min-height:102px;background:#f0f5ec;color:var(--forest);border-bottom:1px solid var(--line)}
+.table .access-head h2 span{color:var(--green)}
+.table .list-head{background:#e1ecdf;color:var(--forest);border-bottom:1px solid #b9cab7}
+.table .list-head p{color:#375141}
+.table .list-body{padding:0 18px}
+.columns{display:grid;grid-template-columns:minmax(0,1fr) 155px 16px;gap:12px;padding:10px 12px;background:#eef3ec;font-size:14px;font-weight:700}
+.table .row-toggle{grid-template-columns:minmax(0,1fr) 155px 16px;min-height:60px}
+.table .status{justify-self:start}
+.table .row:nth-child(even){background:#f7faf6}
+.phone{max-width:390px;grid-template-columns:minmax(0,1fr);margin-inline:auto}
+.phone .access{min-height:0}
+.references{max-width:860px;margin-top:24px;color:#435548}
+.references summary{font-weight:650;cursor:pointer}
+.references ul{padding-left:22px;margin-bottom:12px}
+.references li+li{margin-top:7px}
+@container (max-width:480px){
+  .list-head{padding:20px 18px}
+  .list-body,.table .list-body{padding-inline:12px}
+  .row-toggle,.table .row-toggle{grid-template-columns:minmax(0,1fr) 20px;gap:7px 8px;padding:12px 8px}
+  .row-toggle .title{grid-column:1}
+  .row-toggle .status{grid-column:1;justify-self:start}
+  .row-toggle .chevron{grid-column:2;grid-row:1 / span 2}
+  .columns{display:none}
+  .access-head,.access-body{padding-inline:20px}
+}
+@media(max-width:850px){.preview{grid-template-columns:1fr}.shell{width:calc(100% - 32px);padding-top:28px}}
+
+.fluent .access-head,.fluent .list-head{background:var(--green)}
+.fluent .list-head p{color:#f2f9ee}
+.fluent .brand::before{width:16px;height:16px}
+.fluent .access .primary{background:var(--forest);border-color:var(--forest)}
+.fluent .list-foot .primary:not(:disabled){background:var(--lime);border-color:var(--lime);color:var(--forest)}
+.fluent .list-foot .primary:not(:disabled):hover{background:#98cc20}
+.fluent .list-head{background:var(--forest)}
+.fluent .row-toggle{transition:background-color 150ms ease}
+.fluent .row-toggle[aria-expanded=true]{background:#eff6e9;border-radius:8px 8px 0 0}
+.fluent .row-toggle[aria-expanded=true] .chevron{color:var(--green);border-color:currentColor}
+.fluent .chevron{transition:transform 220ms cubic-bezier(.2,.8,.2,1)}
+.fluent .s2{--tone:#e5f2cc;--text:#285323}
+.fluent .editor{display:grid;grid-template-rows:0fr;padding:0;background:#eff6e9;opacity:0;transition:grid-template-rows 240ms cubic-bezier(.2,.75,.25,1),opacity 160ms ease}
+.fluent .editor.is-open{grid-template-rows:1fr;opacity:1}
+.editor-clip{min-height:0;overflow:hidden}
+.fluent .editor-body{min-width:0;margin:0;padding:13px 12px 16px;border:0}
+.editor-caption{display:none}
+.fluent .editor-caption{display:flex;gap:4px 12px;align-items:baseline;justify-content:space-between;flex-wrap:wrap;font-size:14px;color:var(--gray);margin-bottom:9px}
+.editor-caption strong{font-size:15px;color:var(--forest)}
+.fluent .options{display:grid;gap:0;background:var(--white);border:1px solid #c5d4c3;border-radius:9px}
+.fluent .option{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:8px 12px;border:0;border-bottom:1px solid #e2ebe0;border-radius:0;background:transparent;text-align:left;color:var(--ink)}
+.fluent .option:first-child{border-radius:8px 8px 0 0}
+.fluent .option:last-child{border-bottom:0;border-radius:0 0 8px 8px}
+.fluent .option:hover{background:#f1f7ec}
+.fluent .option[aria-pressed=true]{background:#eaf4d8;color:var(--forest)}
+.fluent .option:focus-visible{position:relative;outline-offset:-3px}
+.option-dot,.option-check{display:none}
+.fluent .option-dot{display:block;width:15px;height:15px;border:1px solid #79887b;border-radius:50%;flex:none}
+.fluent .option[aria-pressed=true] .option-dot{border:4px solid var(--green);background:var(--lime)}
+.fluent .option[aria-pressed=true] .option-check{display:block;width:10px;height:6px;margin-left:auto;border-left:2px solid var(--green);border-bottom:2px solid var(--green);transform:rotate(-45deg)}
+.task .editor[aria-hidden=true],.table .editor[aria-hidden=true]{display:none}
+@media(prefers-reduced-motion:reduce){.fluent .editor,.fluent .chevron,.fluent .row-toggle{transition:none}}
+</style>
+</head>
+<body>
+<main class="shell">
+  <header class="intro">
+    <h1>Pesquisa de Clima</h1>
+    <p>Compare três propostas para a tela de acesso e a lista de planos. Abra um plano para testar a edição do status.</p>
+  </header>
+  <div class="toolbar">
+    <div class="choices" role="group" aria-label="Proposta visual">
+      <button class="choice" data-design="fluent" aria-pressed="true">Lista leve</button>
+      <button class="choice" data-design="task" aria-pressed="false">Lista de tarefas</button>
+      <button class="choice" data-design="table" aria-pressed="false">Tabela compacta</button>
+    </div>
+    <button id="phone" class="choice" aria-pressed="false">Simular celular</button>
+  </div>
+  <div id="preview" class="preview fluent">
+    <section class="screen access" aria-labelledby="access-title">
+      <header class="access-head"><div class="brand">USIMINAS</div><h2 id="access-title">Pesquisa de Clima <span>2026</span></h2></header>
+      <div class="access-body">
+        <form id="access-form" novalidate>
+          <label for="key">Chave de rede</label>
+          <input id="key" type="text" placeholder="Digite sua chave de rede" spellcheck="false" autocomplete="off" aria-describedby="key-error">
+          <p class="message" id="key-error" role="alert"></p>
+          <button class="primary" type="submit">Acessar meus planos</button>
+        </form>
+        <p class="sample">Chave de demonstração <code>T00123</code></p>
+      </div>
+    </section>
+    <section class="screen plans" aria-labelledby="plans-title">
+      <header class="list-head">
+        <div class="brand">USIMINAS</div>
+        <h2 id="plans-title" tabindex="-1">Meus planos de ação</h2>
+        <p>Selecione um plano para alterar o status.</p>
+      </header>
+      <div class="list-body">
+        <div id="columns" class="columns" hidden aria-hidden="true"><span>Plano de ação</span><span>Status</span></div>
+        <ul id="rows" class="rows"></ul>
+        <footer class="list-foot">
+          <p id="feedback" class="feedback" role="status"></p>
+          <button class="primary" id="save" type="button" disabled>Salvar</button>
+        </footer>
+      </div>
+    </section>
+  </div>
+  <details class="references">
+    <summary>Referências e adaptação ao Power Apps</summary>
+    <ul>
+      <li><strong>Lista leve.</strong> Hierarquia de fontes, espaçamento e status com texto visível. <a href="https://fluent2.microsoft.design/typography">Fluent 2 · Tipografia</a> e <a href="https://fluent2.microsoft.design/components/web/react/core/badge/usage">Fluent 2 · Badge</a>.</li>
+      <li><strong>Lista de tarefas.</strong> Uma linha clicável por plano, separadores e status alinhados. <a href="https://design-system.service.gov.uk/components/task-list/">GOV.UK · Task list</a>.</li>
+      <li><strong>Tabela compacta.</strong> Colunas para título e status e edição revelada na própria linha. <a href="https://www.carbondesignsystem.com/building-blocks/core/components/data-table/guidelines">IBM Carbon · Data table</a>.</li>
+    </ul>
+    <p>No Canvas, a composição pode ser montada com contêineres, uma galeria de altura flexível, rótulos, botões e um seletor de status. As colunas podem empilhar quando a largura diminuir. <a href="https://learn.microsoft.com/en-us/power-apps/maker/canvas-apps/create-responsive-layout">Microsoft Learn · Layout responsivo</a>.</p>
+      <p>A expansão da Lista leve se inspira no <a href="https://ui.shadcn.com/docs/components/base/accordion">Accordion do shadcn/ui</a>. No Canvas, a galeria pode abrir a linha com um grupo de opções. Para testar movimento na própria linha, o <a href="https://learn.microsoft.com/en-us/power-apps/maker/canvas-apps/controls/control-timer">Timer do Power Apps</a> pode controlar a altura do conteúdo na prévia.</p>
+  </details>
+</main>
+<script>
+const statuses = ['Não iniciada', 'Em andamento', 'Realizada', 'Atrasada', 'Cancelada'];
+const plans = [
+  {title: 'Melhorar a comunicação de turno', saved: 2},
+  {title: 'Revisar a trilha de integração', saved: 0},
+  {title: 'Melhorar a comunicação de turno', saved: 3},
+  {title: 'Organizar o calendário de desenvolvimento', saved: 2}
+];
+const pending = new Map();
+const preview = document.querySelector('#preview');
+const rows = document.querySelector('#rows');
+const feedback = document.querySelector('#feedback');
+const save = document.querySelector('#save');
+let expanded = null;
+
+function renderRows() {
+  rows.innerHTML = plans.map((plan, id) => `<li class="row">
+    <button class="row-toggle" type="button" id="plan-${id}" aria-expanded="false" aria-controls="edit-${id}">
+      <span class="title">${plan.title}</span><span class="status"></span><span class="chevron" aria-hidden="true"></span>
+    </button>
+    <div id="edit-${id}" class="editor" aria-hidden="true" inert>
+      <div class="editor-clip">
+        <div class="editor-body">
+          <div class="editor-caption"><strong>Alterar status</strong><span class="saved-status"></span></div>
+          <div class="options" role="group" aria-label="Novo status para ${plan.title}">
+            ${statuses.map((status, value) => `<button class="option" type="button" data-plan="${id}" data-value="${value}" aria-pressed="false"><span class="option-dot" aria-hidden="true"></span><span>${status}</span><span class="option-check" aria-hidden="true"></span></button>`).join('')}
+          </div>
+        </div>
+      </div>
+    </div>
+  </li>`).join('');
+  updateRows();
+}
+
+function updateRows() {
+  Array.from(rows.children).forEach((row, id) => {
+    const current = pending.get(id) ?? plans[id].saved;
+    const open = expanded === id;
+    const badge = row.querySelector('.status');
+    const editor = row.querySelector('.editor');
+    row.querySelector('.row-toggle').setAttribute('aria-expanded', String(open));
+    badge.className = `status s${current}`;
+    badge.textContent = statuses[current];
+    editor.classList.toggle('is-open', open);
+    editor.inert = !open;
+    editor.setAttribute('aria-hidden', String(!open));
+    row.querySelector('.saved-status').textContent = `Salvo: ${statuses[plans[id].saved]}`;
+    editor.querySelectorAll('.option').forEach((option, value) => {
+      option.setAttribute('aria-pressed', String(current === value));
+    });
+  });
+  save.disabled = pending.size === 0;
+}
+
+rows.addEventListener('click', event => {
+  const button = event.target.closest('button');
+  if (!button) return;
+  if (button.matches('.row-toggle')) {
+    const id = Number(button.id.slice(5));
+    expanded = expanded === id ? null : id;
+  } else {
+    const id = Number(button.dataset.plan);
+    const value = Number(button.dataset.value);
+    if (value === plans[id].saved) pending.delete(id);
+    else pending.set(id, value);
+    feedback.textContent = pending.size ? 'Alterações pendentes' : '';
+  }
+  updateRows();
+});
+save.addEventListener('click', () => {
+  for (const [id, value] of pending) plans[id].saved = value;
+  pending.clear();
+  const toggle = expanded === null ? null : document.getElementById(`plan-${expanded}`);
+  expanded = null;
+  updateRows();
+  toggle?.focus({preventScroll:true});
+  feedback.textContent = 'Alterações salvas na demonstração.';
+});
+document.querySelectorAll('[data-design]').forEach(button => {
+  button.addEventListener('click', () => {
+    preview.classList.remove('fluent', 'task', 'table');
+    preview.classList.add(button.dataset.design);
+    document.querySelector('#columns').hidden = button.dataset.design !== 'table';
+    document.querySelectorAll('[data-design]').forEach(other => other.setAttribute('aria-pressed', String(other === button)));
+  });
+});
+document.querySelector('#phone').addEventListener('click', event => {
+  event.currentTarget.setAttribute('aria-pressed', String(preview.classList.toggle('phone')));
+});
+const field = document.querySelector('#key');
+const error = document.querySelector('#key-error');
+field.addEventListener('input', () => {
+  error.textContent = '';
+  field.removeAttribute('aria-invalid');
+});
+document.querySelector('#access-form').addEventListener('submit', event => {
+  event.preventDefault();
+  const key = field.value.trim().toUpperCase();
+  if (key !== 'T00123') {
+    field.setAttribute('aria-invalid', 'true');
+    error.textContent = key ? 'Chave inválida. Confira e tente novamente.' : 'Informe sua chave de rede.';
+    field.focus();
+    return;
+  }
+  field.value = '';
+  error.textContent = '';
+  field.removeAttribute('aria-invalid');
+  document.querySelector('#plans-title').focus();
+});
+renderRows();
+</script>
+</body>
+</html>
